@@ -6,11 +6,15 @@
 <title>我是谁</title>
 
 <style>
-/* ===== 背景（你原有，一字未改）===== */
+/* ===== 背景（原有，仅追加 flex 居中）===== */
 body {
     background: #0b0f1a;
     position: relative;
     overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
 }
 
 body::before {
@@ -47,7 +51,7 @@ body::after {
     100% { transform: rotate(360deg); }
 }
 
-/* ===== 原彩虹背景 → 柔和极光（与主页同色系，相位略错开）===== */
+/* ===== 极光背景（柔光版，新增缓慢淡入）===== */
 .rainbow-bg {
     position: fixed;
     inset: -50%;
@@ -55,7 +59,9 @@ body::after {
         radial-gradient(44% 56% at 76% 26%, rgba(96,165,250,0.34), transparent 72%),
         radial-gradient(40% 52% at 24% 72%, rgba(167,139,250,0.30), transparent 72%),
         radial-gradient(36% 46% at 52% 78%, rgba(56,189,248,0.22), transparent 72%);
-    animation: auroraDrift 66s ease-in-out infinite alternate;
+    animation:
+        auroraDrift 66s ease-in-out infinite alternate,
+        glowIn 1.4s ease-out backwards;
     z-index: -1;
     opacity: 0.55;
     filter: blur(95px);
@@ -66,7 +72,12 @@ body::after {
     100% { transform: rotate(-150deg) scale(1); }
 }
 
-/* ===== 流星 ===== */
+@keyframes glowIn {
+    from { opacity: 0; }
+    to   { opacity: 0.55; }
+}
+
+/* ===== 流星（未动）===== */
 .meteor {
     position: fixed;
     top: -100px;
@@ -100,7 +111,7 @@ body::after {
     }
 }
 
-/* ===== 你原来的卡片样式（一字未改）===== */
+/* ===== 卡片样式（原有属性未动，仅追加进场动画）===== */
 .intro-card {
     background-color: #ffffff;
     border-radius: 12px;
@@ -112,18 +123,54 @@ body::after {
     position: relative;
     z-index: 1;
     margin: auto;
+    animation: cardIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 h1 {
     color: #333333;
     font-size: 26px;
     margin-bottom: 20px;
+    animation: titleIn 0.6s ease-out 0.2s backwards;
+}
+
+@keyframes titleIn {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 p {
     color: #666666;
     line-height: 1.8;
     font-size: 16px;
+    animation: textIn 0.7s ease-out 0.4s backwards;
+}
+
+@keyframes textIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .back-btn {
@@ -137,6 +184,18 @@ p {
     text-decoration: none;
     border-radius: 6px;
     transition: background-color 0.3s ease;
+    animation: btnIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) 0.7s backwards;
+}
+
+@keyframes btnIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .back-btn:hover {
