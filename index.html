@@ -6,7 +6,7 @@
 <title>JY099.top</title>
 
 <style>
-/* ===== 背景 / 星空 / 星轨 / 彩虹（你原有，一字未改）===== */
+/* ===== 背景 / 星空 / 星轨（你原有，一字未改）===== */
 body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     background: #0b0f1a;
@@ -54,7 +54,7 @@ body::after {
     100% { transform: rotate(360deg); }
 }
 
-/* ===== 原彩虹光晕 → 柔和极光（配色降饱和，往复漂移）===== */
+/* ===== 极光背景（柔光版，新增缓慢淡入）===== */
 .rainbow-glow {
     position: fixed;
     inset: -50%;
@@ -62,7 +62,9 @@ body::after {
         radial-gradient(42% 55% at 22% 32%, rgba(96,165,250,0.38), transparent 72%),
         radial-gradient(46% 58% at 78% 68%, rgba(167,139,250,0.32), transparent 72%),
         radial-gradient(38% 48% at 58% 24%, rgba(45,212,191,0.24), transparent 72%);
-    animation: auroraDrift 60s ease-in-out infinite alternate;
+    animation:
+        auroraDrift 60s ease-in-out infinite alternate,
+        glowIn 1.4s ease-out backwards;
     z-index: -1;
     opacity: 0.6;
     filter: blur(90px);
@@ -73,7 +75,12 @@ body::after {
     100% { transform: rotate(160deg) scale(1.12); }
 }
 
-/* ===== 流星（你已改成 135deg）===== */
+@keyframes glowIn {
+    from { opacity: 0; }
+    to   { opacity: 0.6; }
+}
+
+/* ===== 流星（你已改成 135deg，未动）===== */
 .meteor {
     position: fixed;
     top: -100px;
@@ -108,7 +115,7 @@ body::after {
     }
 }
 
-/* ===== 卡片 / 按钮（原有，未动）===== */
+/* ===== 卡片 / 按钮（原有属性未动，仅追加进场动画）===== */
 .profile-card {
     background-color: rgba(255,255,255,0.92);
     backdrop-filter: blur(6px);
@@ -120,6 +127,18 @@ body::after {
     padding: 30px 20px;
     position: relative;
     z-index: 1;
+    animation: cardIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .avatar {
@@ -129,7 +148,9 @@ body::after {
     object-fit: cover;
     margin-bottom: 20px;
     border: 3px solid #4a90e2;
-    animation: avatarRotate 5s ease-in-out infinite;
+    animation:
+        avatarRotate 5s ease-in-out infinite,
+        avatarPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s backwards;
 }
 
 @keyframes avatarRotate {
@@ -138,10 +159,33 @@ body::after {
     100% { transform: rotate(0deg) scale(1); }
 }
 
+@keyframes avatarPop {
+    from {
+        opacity: 0;
+        transform: rotate(0deg) scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
 h1 {
     margin: 0;
     color: #222;
     font-size: 28px;
+    animation: titleIn 0.6s ease-out 0.25s backwards;
+}
+
+@keyframes titleIn {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 p {
@@ -166,6 +210,18 @@ p {
     text-decoration: line-through;
 }
 
+.contact {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #888;
+    animation: softFadeIn 0.6s ease-out 0.7s backwards;
+}
+
+@keyframes softFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
 .planet-button {
     display: inline-block;
     margin: 10px 6px 0;
@@ -175,8 +231,25 @@ p {
     font-weight: bold;
     text-decoration: none;
     border-radius: 6px;
-    animation: rainbowButton 21s linear infinite;
+    animation:
+        rainbowButton 21s linear infinite,
+        btnIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    animation-delay: 0s, 0.85s;
     transition: filter 0.3s ease;
+}
+
+.planet-button:nth-of-type(2) { animation-delay: 0s, 1.0s; }
+.planet-button:nth-of-type(3) { animation-delay: 0s, 1.15s; }
+
+@keyframes btnIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 @keyframes rainbowButton {
@@ -194,12 +267,7 @@ p {
     filter: brightness(1.08);
 }
 
-.contact {
-    margin-top: 25px;
-    font-size: 14px;
-    color: #888;
-}
-    /* ===== 建设中彩蛋 ===== */
+/* ===== 建设中彩蛋 ===== */
 .construction-toast {
     position: fixed;
     right: 20px;
@@ -212,6 +280,7 @@ p {
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     z-index: 999;
     animation: fadeSlideIn 1s ease forwards;
+    animation-delay: 1.3s;
 }
 
 @keyframes fadeSlideIn {
@@ -221,7 +290,7 @@ p {
     }
     to {
         opacity: 1;
-        transform: translateY(20px);
+        transform: translateY(0);
     }
 }
 </style>
