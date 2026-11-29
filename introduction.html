@@ -47,29 +47,23 @@ body::after {
     100% { transform: rotate(360deg); }
 }
 
+/* ===== 原彩虹背景 → 柔和极光（与主页同色系，相位略错开）===== */
 .rainbow-bg {
     position: fixed;
     inset: -50%;
-    background: conic-gradient(
-        from 0deg,
-        #ff0000,
-        #ff7f00,
-        #ffff00,
-        #00ff00,
-        #00ffff,
-        #0000ff,
-        #8b00ff,
-        #ff0000
-    );
-    animation: rainbowSpin 21s linear infinite;
+    background:
+        radial-gradient(44% 56% at 76% 26%, rgba(96,165,250,0.34), transparent 72%),
+        radial-gradient(40% 52% at 24% 72%, rgba(167,139,250,0.30), transparent 72%),
+        radial-gradient(36% 46% at 52% 78%, rgba(56,189,248,0.22), transparent 72%);
+    animation: auroraDrift 66s ease-in-out infinite alternate;
     z-index: -1;
-    opacity: 0.25;
-    filter: blur(120px);
+    opacity: 0.55;
+    filter: blur(95px);
 }
 
-@keyframes rainbowSpin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+@keyframes auroraDrift {
+    0%   { transform: rotate(0deg) scale(1.08); }
+    100% { transform: rotate(-150deg) scale(1); }
 }
 
 /* ===== 流星 ===== */
@@ -166,7 +160,7 @@ p {
         抖音-极夜STD零玖玖<br>
         Douyin code:JY099_32767<br><br>
         达成里程碑：1000关注(26/09)<br>
-        更新时间：2026/02/10/13:03(划掉)<br><br>
+        更新时间：2026-02-10/13:03(划掉)<br><br>
         (这里的头像和抖音头像不一样)<br><br>
         3860957951@qq.com<br>
     </p>
