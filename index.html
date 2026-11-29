@@ -54,29 +54,23 @@ body::after {
     100% { transform: rotate(360deg); }
 }
 
+/* ===== 原彩虹光晕 → 柔和极光（配色降饱和，往复漂移）===== */
 .rainbow-glow {
     position: fixed;
     inset: -50%;
-    background: conic-gradient(
-        from 0deg,
-        #ff0000,
-        #ff7f00,
-        #ffff00,
-        #00ff00,
-        #00ffff,
-        #0000ff,
-        #8b00ff,
-        #ff0000
-    );
-    animation: rainbowSpin 21s linear infinite;
+    background:
+        radial-gradient(42% 55% at 22% 32%, rgba(96,165,250,0.38), transparent 72%),
+        radial-gradient(46% 58% at 78% 68%, rgba(167,139,250,0.32), transparent 72%),
+        radial-gradient(38% 48% at 58% 24%, rgba(45,212,191,0.24), transparent 72%);
+    animation: auroraDrift 60s ease-in-out infinite alternate;
     z-index: -1;
-    opacity: 0.25;
-    filter: blur(120px);
+    opacity: 0.6;
+    filter: blur(90px);
 }
 
-@keyframes rainbowSpin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+@keyframes auroraDrift {
+    0%   { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(160deg) scale(1.12); }
 }
 
 /* ===== 流星（你已改成 135deg）===== */
@@ -227,7 +221,7 @@ p {
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(20px);
     }
 }
 </style>
@@ -245,7 +239,7 @@ p {
     <p>
         [Tips：创新、振兴、团结、共创新时代]<br>
         独家网站：正在访问<br>
-        <span class="strike-through">更新时间：2026/02/10/13:03</span><br>
+        <span class="strike-through">更新时间：2026-02-10/13:03</span><br>
     </p>
     <div class="contact">
         邮箱：3860957951@qq.com<br>
