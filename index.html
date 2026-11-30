@@ -16,7 +16,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     position: relative;
 }
 
@@ -128,6 +129,7 @@ body::after {
     position: relative;
     z-index: 1;
     animation: cardIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+        margin: 50px auto 40px;
 }
 
 @keyframes cardIn {
@@ -356,6 +358,7 @@ p {
     .profile-card {
         max-width: 95%;
         padding: 28px 16px;
+        margin: 30px auto 20px;
     }
 
     .avatar {
