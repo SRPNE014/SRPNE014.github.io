@@ -234,6 +234,52 @@ p {
     animation: none;
 }
 
+@keyframes softFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ===== 星球阁板块（新增） ===== */
+.planet-section {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    animation: softFadeIn 0.6s ease-out 0.85s backwards;
+}
+
+.planet-section h2 {
+    margin: 0 0 12px 0;
+    color: #333;
+    font-size: 20px;
+}
+
+.planet-section p {
+    color: #555;
+    font-size: 15px;
+    line-height: 2;
+    margin: 0 0 14px 0;
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+
+.planet-link {
+    display: inline-block;
+    padding: 10px 26px;
+    background: linear-gradient(135deg, #4a90e2, #7c5cd6);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.planet-link:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
 /* ===== 聊天室按钮 ===== */
 .chat-btn {
     display: inline-block;
@@ -304,7 +350,7 @@ p {
 }
 
 /* ==========================================
-   📱 移动端适配（从此每次更新都带）
+   移动端适配（每次更新都带）
    ========================================== */
 @media (max-width: 768px) {
     .profile-card {
@@ -338,6 +384,25 @@ p {
     .contact-section p {
         font-size: 14px;
         line-height: 1.9;
+    }
+
+    .planet-section {
+        margin-top: 18px;
+        padding-top: 18px;
+    }
+
+    .planet-section h2 {
+        font-size: 17px;
+    }
+
+    .planet-section p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .planet-link {
+        font-size: 14px;
+        padding: 8px 20px;
     }
 
     .chat-btn {
@@ -390,13 +455,21 @@ p {
     .contact-section p {
         font-size: 13px;
     }
+
+    .planet-section h2 {
+        font-size: 16px;
+    }
+
+    .planet-section p {
+        font-size: 13px;
+    }
 }
 
 /* 减少动态效果（无障碍友好） */
 @media (prefers-reduced-motion: reduce) {
     .rainbow-glow, body::after, .meteor, .avatar,
-    .profile-card, h1, p, .contact-section, .chat-btn,
-    .construction-toast {
+    .profile-card, h1, p, .contact-section, .planet-section,
+    .chat-btn, .construction-toast {
         animation: none !important;
     }
 }
@@ -423,10 +496,17 @@ p {
     <div class="contact-section">
         <h2>有事想联系我？</h2>
         <p>
-            建议使用QQ与我联系，实在不行抖音也可以：<br>
+            建议使用QQ与我联系，实在不行抖音也可以<br>
             QQ号：3860957951<br>
             抖音号：JY099_32767
         </p>
+    </div>
+
+    <!-- 星球阁板块 -->
+    <div class="planet-section">
+        <h2>想加入/了解星球阁？</h2>
+        <p>点击下方链接进入srpn（星球阁）官网↓</p>
+        <a href="https://srpn.top" target="_blank" class="planet-link">srpn.top</a>
     </div>
 
     <a href="happychat.html" class="chat-btn" target="_blank">聊天室(废弃)</a>
