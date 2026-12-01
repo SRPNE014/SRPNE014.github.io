@@ -6,7 +6,6 @@
 <title>JY099.top</title>
 
 <style>
-/* ===== 背景 / 星空 / 星轨 ===== */
 body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     background: #0b0f1a;
@@ -15,7 +14,7 @@ body {
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     overflow-x: hidden;
     overflow-y: auto;
     position: relative;
@@ -55,7 +54,6 @@ body::after {
     100% { transform: rotate(360deg); }
 }
 
-/* ===== 极光背景 ===== */
 .rainbow-glow {
     position: fixed;
     inset: -50%;
@@ -81,7 +79,6 @@ body::after {
     to   { opacity: 0.6; }
 }
 
-/* ===== 流星 ===== */
 .meteor {
     position: fixed;
     top: -100px;
@@ -116,7 +113,6 @@ body::after {
     }
 }
 
-/* ===== 合并后的大卡片（宽屏） ===== */
 .profile-card {
     background-color: rgba(255,255,255,0.92);
     backdrop-filter: blur(6px);
@@ -126,10 +122,10 @@ body::after {
     width: 90%;
     text-align: center;
     padding: 40px 30px;
+    margin: 50px auto 40px;
     position: relative;
     z-index: 1;
     animation: cardIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
-        margin: 50px auto 40px;
 }
 
 @keyframes cardIn {
@@ -212,12 +208,16 @@ p {
     text-decoration: line-through;
 }
 
-/* ===== 联系板块小标题 ===== */
 .contact-section {
     margin-top: 30px;
     padding-top: 24px;
     border-top: 1px solid rgba(0,0,0,0.1);
     animation: softFadeIn 0.6s ease-out 0.7s backwards;
+}
+
+@keyframes softFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
 .contact-section h2 {
@@ -236,66 +236,74 @@ p {
     animation: none;
 }
 
-@keyframes softFadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-/* ===== 星球阁板块（新增） ===== */
-.planet-section {
-    margin-top: 24px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(0,0,0,0.1);
+/* ===== 新增板块通用样式 ===== */
+.planet-section,
+.tutorial-section,
+.info-section {
+    margin: 30px auto 10px;
+    padding: 20px 15px 5px;
+    border-top: 1px solid rgba(0,0,0,0.08);
     animation: softFadeIn 0.6s ease-out 0.85s backwards;
 }
 
-.planet-section h2 {
+.planet-section h2,
+.tutorial-section h2,
+.info-section h2 {
     margin: 0 0 12px 0;
-    color: #333;
-    font-size: 20px;
+    color: #222;
+    font-size: 19px;
+    font-weight: bold;
+    display: inline-block;
+    padding-bottom: 4px;
+    border-bottom: 2.5px solid #4a90e2;
 }
 
-.planet-section p {
+.planet-section p,
+.tutorial-section p,
+.info-section p {
     color: #555;
     font-size: 15px;
-    line-height: 2;
-    margin: 0 0 14px 0;
-    opacity: 1;
-    transform: none;
-    animation: none;
+    line-height: 1.9;
+    margin: 8px 0 15px;
+    text-align: left;
 }
 
-.planet-link {
+.planet-link,
+.runoob-link {
     display: inline-block;
-    padding: 10px 26px;
-    background: linear-gradient(135deg, #4a90e2, #7c5cd6);
-    color: #ffffff;
-    font-size: 15px;
+    padding: 10px 22px;
+    color: #ffffff !important;
+    font-size: 14px;
     font-weight: bold;
     text-decoration: none;
     border-radius: 6px;
-    transition: filter 0.3s ease, transform 0.3s ease;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(74,144,226,0.25);
+    background: linear-gradient(135deg, #4a90e2, #5c6bc0);
 }
 
-.planet-link:hover {
-    filter: brightness(1.1);
+.planet-link:hover,
+.runoob-link:hover {
     transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(74,144,226,0.45);
+    filter: brightness(1.12);
 }
 
-/* ===== 聊天室按钮 ===== */
 .chat-btn {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 12px 28px;
+    display: block;
+    margin: 25px auto 10px;
+    padding: 14px 32px;
     color: #ffffff;
     font-size: 16px;
     font-weight: bold;
     text-decoration: none;
-    border-radius: 6px;
+    border-radius: 8px;
     animation:
         rainbowButton 21s linear infinite,
-        btnIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) 0.9s backwards;
+        btnIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) 1.0s backwards;
     transition: filter 0.3s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    max-width: 220px;
 }
 
 @keyframes btnIn {
@@ -324,7 +332,6 @@ p {
     filter: brightness(1.08);
 }
 
-/* ===== 建设中彩蛋 ===== */
 .construction-toast {
     position: fixed;
     right: 20px;
@@ -351,14 +358,12 @@ p {
     }
 }
 
-/* ==========================================
-   移动端适配（每次更新都带）
-   ========================================== */
+/* ===== 移动端适配 ===== */
 @media (max-width: 768px) {
     .profile-card {
         max-width: 95%;
-        padding: 28px 16px;
-        margin: 30px auto 20px;
+        padding: 24px 14px;
+        margin: 30px auto 30px;
     }
 
     .avatar {
@@ -389,28 +394,28 @@ p {
         line-height: 1.9;
     }
 
-    .planet-section {
-        margin-top: 18px;
-        padding-top: 18px;
-    }
-
-    .planet-section h2 {
+    .planet-section h2,
+    .tutorial-section h2,
+    .info-section h2 {
         font-size: 17px;
     }
 
-    .planet-section p {
+    .planet-section p,
+    .tutorial-section p,
+    .info-section p {
         font-size: 14px;
-        line-height: 1.9;
+        line-height: 1.8;
     }
 
-    .planet-link {
-        font-size: 14px;
-        padding: 8px 20px;
+    .planet-link,
+    .runoob-link {
+        font-size: 13px;
+        padding: 8px 18px;
     }
 
     .chat-btn {
         font-size: 14px;
-        padding: 10px 22px;
+        padding: 12px 24px;
     }
 
     .construction-toast {
@@ -440,7 +445,8 @@ p {
 
 @media (max-width: 480px) {
     .profile-card {
-        padding: 22px 12px;
+        padding: 20px 10px;
+        margin: 20px auto 20px;
     }
 
     h1 {
@@ -451,28 +457,27 @@ p {
         font-size: 13px;
     }
 
-    .contact-section h2 {
+    .contact-section h2,
+    .planet-section h2,
+    .tutorial-section h2,
+    .info-section h2 {
         font-size: 16px;
     }
 
-    .contact-section p {
-        font-size: 13px;
-    }
-
-    .planet-section h2 {
-        font-size: 16px;
-    }
-
-    .planet-section p {
+    .contact-section p,
+    .planet-section p,
+    .tutorial-section p,
+    .info-section p {
         font-size: 13px;
     }
 }
 
-/* 减少动态效果（无障碍友好） */
+/* 无障碍：减少动画 */
 @media (prefers-reduced-motion: reduce) {
     .rainbow-glow, body::after, .meteor, .avatar,
     .profile-card, h1, p, .contact-section, .planet-section,
-    .chat-btn, .construction-toast {
+    .tutorial-section, .info-section, .chat-btn,
+    .construction-toast {
         animation: none !important;
     }
 }
@@ -489,8 +494,8 @@ p {
     <img src="123.jpg" alt="头像" class="avatar">
     <h1>极夜STD零玖玖</h1>
     <p>
-        一位10月2日的全面中优等生，<br>
-        于24年正式加入星球阁组织。<br>
+        一位10月2日的全面中优等生<br>
+        于24年正式加入星球阁组织<br>
         目前仅在bilibili和抖音有号 此外均假冒<br>
         <span class="strike-through">更新时间：2026-02-10/13:03</span>
     </p>
@@ -500,7 +505,7 @@ p {
         <p>
             建议使用QQ与我联系，实在不行抖音也可以<br>
             QQ号：3860957951<br>
-            抖音号：JY099_32767<br>
+            抖音号：JY099_32767
         </p>
     </div>
 
@@ -510,21 +515,22 @@ p {
         <a href="https://srpn.top" target="_blank" class="planet-link">srpn.top</a>
     </div>
 
-    <div class="profile-card">
-        <h2>你也想做网页？</h2>
+    <div class="tutorial-section">
+        <h2>你也想像网页一样开发网站？</h2>
         <p>
             首先你需要学习HTML，接着可以用AI辅助。<br>
-            点击下方按钮学习</p>
+            点击下方按钮学习↓
+        </p>
         <a href="https://www.runoob.com/html/html-intro.html" target="_blank" class="runoob-link">runoob.com</a>
     </div>
 
-    <div class="profile-card">
+    <div class="info-section">
         <h2>我的更多信息：</h2>
         <p>
             姓名：夏xx 长居地：宜昌，目前14岁。<br>
             我抖音更新的内容比较杂，每一期的口味可能都不太一样。<br>
             如果你想问我我擅长什么：<br>
-            编程，绘画（画人除外），学习，音乐制作，各种电子设备，游戏。。。。<br>
+            编程，绘画（画人除外），学习，音乐制作，各种电子设备，游戏。。。。
         </p>
     </div>
 
