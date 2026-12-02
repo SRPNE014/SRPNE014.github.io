@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JY099.top</title>
+<title>极夜官方网站</title>
 
 <style>
-/* ===== 背景 / 星空 / 星轨 ===== */
+/* ===== 背景：纯黑 + 缓慢旋转的星空（唯一保留的运动效果，只动 transform，开销极低）===== */
 body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    background: #0b0f1a;
+    background: #000000;
     margin: 0;
     padding: 0;
     min-height: 100vh;
@@ -21,107 +21,41 @@ body {
     position: relative;
 }
 
-body::before {
-    content: "";
+/* 旋转星域：负 inset + 250% 尺寸，旋转时四角始终被覆盖 */
+.starfield {
     position: fixed;
-    inset: 0;
-    background-image:
-        radial-gradient(1px 1px at 10% 20%, #fff 1%, transparent 1%),
-        radial-gradient(1px 1px at 30% 60%, #fff 1%, transparent 1%);
-    z-index: -3;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: -50%;
-    background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        rgba(255,255,255,0.08) 30deg,
-        transparent 60deg,
-        transparent 180deg,
-        rgba(255,255,255,0.08) 210deg,
-        transparent 240deg,
-        transparent 360deg
-    );
-    animation: starTrail 40s linear infinite;
+    top: -75%;
+    left: -75%;
+    width: 250%;
+    height: 250%;
     z-index: -2;
-    filter: blur(6px);
+    background-image:
+        radial-gradient(1px 1px at 10% 15%, #fff 0.5px, transparent 1px),
+        radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.85) 0.5px, transparent 1px),
+        radial-gradient(1.5px 1.5px at 40% 70%, #fff 0.7px, transparent 1.5px),
+        radial-gradient(1px 1px at 60% 25%, rgba(255,255,255,0.7) 0.5px, transparent 1px),
+        radial-gradient(1px 1px at 75% 55%, #fff 0.5px, transparent 1px),
+        radial-gradient(1.2px 1.2px at 88% 35%, rgba(255,255,255,0.9) 0.6px, transparent 1.2px),
+        radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,0.6) 0.5px, transparent 1px),
+        radial-gradient(1px 1px at 50% 90%, #fff 0.5px, transparent 1px),
+        radial-gradient(1.3px 1.3px at 33% 60%, rgba(255,255,255,0.8) 0.6px, transparent 1.3px),
+        radial-gradient(1px 1px at 70% 82%, rgba(255,255,255,0.7) 0.5px, transparent 1px),
+        radial-gradient(1px 1px at 90% 78%, #fff 0.5px, transparent 1px),
+        radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,0.6) 0.5px, transparent 1px),
+        radial-gradient(1.4px 1.4px at 45% 12%, rgba(255,255,255,0.85) 0.6px, transparent 1.4px),
+        radial-gradient(1px 1px at 63% 47%, #fff 0.5px, transparent 1px);
+    animation: starSpin 160s linear infinite;
 }
 
-@keyframes starTrail {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+@keyframes starSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
 }
 
-/* ===== 极光背景 ===== */
-.rainbow-glow {
-    position: fixed;
-    inset: -50%;
-    background:
-        radial-gradient(42% 55% at 22% 32%, rgba(96,165,250,0.38), transparent 72%),
-        radial-gradient(46% 58% at 78% 68%, rgba(167,139,250,0.32), transparent 72%),
-        radial-gradient(38% 48% at 58% 24%, rgba(45,212,191,0.24), transparent 72%);
-    animation:
-        auroraDrift 60s ease-in-out infinite alternate,
-        glowIn 1.4s ease-out backwards;
-    z-index: -1;
-    opacity: 0.6;
-    filter: blur(90px);
-}
-
-@keyframes auroraDrift {
-    0%   { transform: rotate(0deg) scale(1); }
-    100% { transform: rotate(160deg) scale(1.12); }
-}
-
-@keyframes glowIn {
-    from { opacity: 0; }
-    to   { opacity: 0.6; }
-}
-
-/* ===== 流星 ===== */
-.meteor {
-    position: fixed;
-    top: -100px;
-    left: -100px;
-    width: 2px;
-    height: 90px;
-    background: linear-gradient(180deg, #fff, transparent);
-    opacity: 0;
-    transform: rotate(135deg);
-    transform-origin: center;
-    animation: meteorFall 6s ease-in infinite;
-    z-index: 0;
-}
-
-.meteor:nth-child(2) {
-    top: -120px;
-    left: 40%;
-    animation-delay: 4s;
-}
-
-@keyframes meteorFall {
-    0% {
-        opacity: 0;
-        transform: translate(0, 0) rotate(135deg);
-    }
-    10% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-        transform: translate(650px, 650px) rotate(135deg);
-    }
-}
-
-/* ===== 大卡片 ===== */
 .profile-card {
-    background-color: rgba(255,255,255,0.92);
-    backdrop-filter: blur(6px);
+    background-color: #ffffff;
     border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.35);
     max-width: 920px;
     width: 90%;
     text-align: center;
@@ -129,18 +63,6 @@ body::after {
     margin: 50px auto 40px;
     position: relative;
     z-index: 1;
-    animation: cardIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
-}
-
-@keyframes cardIn {
-    from {
-        opacity: 0;
-        transform: translateY(24px) scale(0.96);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
 }
 
 .avatar {
@@ -149,226 +71,120 @@ body::after {
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 20px;
-    border: 3px solid #4a90e2;
-    animation:
-        avatarRotate 5s ease-in-out infinite,
-        avatarPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s backwards;
-}
-
-@keyframes avatarRotate {
-    0% { transform: rotate(0deg) scale(1); }
-    50% { transform: rotate(10deg) scale(1.1); }
-    100% { transform: rotate(0deg) scale(1); }
-}
-
-@keyframes avatarPop {
-    from {
-        opacity: 0;
-        transform: rotate(0deg) scale(0.6);
-    }
-    to {
-        opacity: 1;
-        transform: rotate(0deg) scale(1);
-    }
+    border: 3px solid #111111;
 }
 
 h1 {
     margin: 0;
-    color: #222;
+    color: #111111;
     font-size: 28px;
-    animation: titleIn 0.6s ease-out 0.25s backwards;
-}
-
-@keyframes titleIn {
-    from {
-        opacity: 0;
-        transform: translateY(-14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 p {
-    color: #555;
+    color: #444444;
     line-height: 1.8;
     margin-top: 18px;
     font-size: 16px;
-    opacity: 0;
-    transform: translateY(50px);
-    animation: slideUpFadeIn 1s ease-out forwards;
-    animation-delay: 0.5s;
-}
-
-@keyframes slideUpFadeIn {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 .strike-through {
     text-decoration: line-through;
 }
 
-/* ===== 联系板块 ===== */
-.contact-section {
-    margin-top: 30px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(0,0,0,0.1);
-    animation: softFadeIn 0.6s ease-out 0.7s backwards;
-}
-
-@keyframes softFadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-.contact-section h2 {
+/* ===== 小标题统一风格：黑色下划线 ===== */
+.contact-section h2,
+.planet-section h2,
+.tutorial-section h2,
+.info-section h2 {
     margin: 0 0 12px 0;
-    color: #222;
+    color: #111111;
     font-size: 19px;
     font-weight: bold;
     display: inline-block;
     padding-bottom: 4px;
-    border-bottom: 2.5px solid #4a90e2;
+    border-bottom: 2.5px solid #111111;
+}
+
+/* ===== 联系板块 ===== */
+.contact-section {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0,0,0,0.12);
 }
 
 .contact-section p {
-    color: #555;
+    color: #444444;
     font-size: 15px;
     line-height: 2;
     margin: 0;
-    opacity: 1;
-    transform: none;
-    animation: none;
 }
 
-/* ===== 新增板块通用样式 ===== */
+/* ===== 各内容板块 ===== */
 .planet-section,
 .tutorial-section,
 .info-section {
     margin: 30px auto 10px;
     padding: 20px 15px 5px;
-    border-top: 1px solid rgba(0,0,0,0.08);
-    animation: softFadeIn 0.6s ease-out 0.85s backwards;
+    border-top: 1px solid rgba(0,0,0,0.12);
 }
 
-.planet-section h2,
-.tutorial-section h2,
-.info-section h2 {
-    margin: 0 0 12px 0;
-    color: #222;
-    font-size: 19px;
-    font-weight: bold;
-    display: inline-block;
-    padding-bottom: 4px;
-    border-bottom: 2.5px solid #4a90e2;
-}
-
-/* 段落恢复居中 */
 .planet-section p,
 .tutorial-section p,
 .info-section p {
-    color: #555;
+    color: #444444;
     font-size: 15px;
     line-height: 1.9;
     margin: 8px 0 15px;
     text-align: center;
 }
 
-/* 按钮：srpn.top / runoob */
 .planet-link,
 .runoob-link {
     display: inline-block;
     padding: 10px 22px;
-    color: #ffffff !important;
+    color: #111111;
     font-size: 14px;
     font-weight: bold;
     text-decoration: none;
+    background-color: #ffffff;
+    border: 1px solid #111111;
     border-radius: 6px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(74,144,226,0.25);
-    background: linear-gradient(135deg, #4a90e2, #5c6bc0);
 }
 
 .planet-link:hover,
 .runoob-link:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(74,144,226,0.45);
-    filter: brightness(1.12);
+    background-color: #f0f0f0;
 }
 
-/* 聊天室按钮 */
 .chat-btn {
     display: block;
     margin: 25px auto 10px;
     padding: 14px 32px;
-    color: #ffffff;
+    max-width: 220px;
+    color: #111111;
     font-size: 16px;
     font-weight: bold;
     text-decoration: none;
+    background-color: #ffffff;
+    border: 1px solid #111111;
     border-radius: 8px;
-    animation:
-        rainbowButton 21s linear infinite,
-        btnIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) 1.0s backwards;
-    transition: filter 0.3s ease;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-    max-width: 220px;
-}
-
-@keyframes btnIn {
-    from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.96);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes rainbowButton {
-    0%      { background-color: #ff0000; }
-    14.28%  { background-color: #ff7f00; }
-    28.57%  { background-color: #ffff00; }
-    42.85%  { background-color: #00ff00; }
-    57.14%  { background-color: #00ffff; }
-    71.42%  { background-color: #0000ff; }
-    85.71%  { background-color: #8b00ff; }
-    100%    { background-color: #ff0000; }
 }
 
 .chat-btn:hover {
-    filter: brightness(1.08);
+    background-color: #f0f0f0;
 }
 
-/* ===== 建设中彩蛋 ===== */
 .construction-toast {
     position: fixed;
     right: 20px;
     bottom: 20px;
-    background: rgba(255,255,255,0.9);
+    background-color: #ffffff;
+    border: 1px solid #111111;
     padding: 10px 14px;
     border-radius: 8px;
     font-size: 13px;
-    color: #333;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    color: #111111;
     z-index: 999;
-    animation: fadeSlideIn 1s ease forwards;
-    animation-delay: 1.3s;
-}
-
-@keyframes fadeSlideIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 /* ===== 移动端适配 ===== */
@@ -431,22 +247,6 @@ p {
         padding: 8px 10px;
         max-width: calc(100% - 24px);
     }
-
-    .meteor {
-        height: 60px;
-    }
-
-    @keyframes meteorFall {
-        0% {
-            opacity: 0;
-            transform: translate(0, 0) rotate(135deg);
-        }
-        10% { opacity: 1; }
-        100% {
-            opacity: 0;
-            transform: translate(350px, 350px) rotate(135deg);
-        }
-    }
 }
 
 @media (max-width: 480px) {
@@ -478,13 +278,10 @@ p {
     }
 }
 
-/* 无障碍：减少动画 */
+/* 无障碍：偏好减少动态时，星空也停转，完全静止 */
 @media (prefers-reduced-motion: reduce) {
-    .rainbow-glow, body::after, .meteor, .avatar,
-    .profile-card, h1, p, .contact-section, .planet-section,
-    .tutorial-section, .info-section, .chat-btn,
-    .construction-toast {
-        animation: none !important;
+    .starfield {
+        animation: none;
     }
 }
 </style>
@@ -492,21 +289,19 @@ p {
 
 <body>
 
-<div class="rainbow-glow"></div>
-<div class="meteor"></div>
-<div class="meteor"></div>
+<div class="starfield"></div>
 
 <div class="profile-card">
     <img src="123.jpg" alt="头像" class="avatar">
-    <h1>极夜STD零玖玖</h1>
+    <h1>极夜STD 零玖玖</h1>
     <p>
-        一位10月2日的全面中优等生<br>
-        于24年正式加入星球阁组织<br>
-        目前仅在bilibili和抖音有号 此外均假冒<br><br>
-        更新时间：2026/12/01<br>
+        是的没错，你来到了极夜的网站，<br>
+        这里有我详细的信息以及一些功能。<br><br>
+        我活跃于互联网，24年加入星球阁，<br>
+        目前仅在bilibili和抖音有号,<br>
+        我的星设是mars-2，撞设很正常不必过度追究。<br>
     </p>
 
-    <!-- 联系板块 -->
     <div class="contact-section">
         <h2>有事想联系我？</h2>
         <p>
@@ -516,14 +311,12 @@ p {
         </p>
     </div>
 
-    <!-- 板块1：星球阁 -->
     <div class="planet-section">
         <h2>想加入/了解星球阁？</h2>
         <p>点击下方按钮进入srpn（星球阁）官网↓</p>
         <a href="https://srpn.top" target="_blank" class="planet-link">srpn.top</a>
     </div>
 
-    <!-- 板块2：学习教程 -->
     <div class="tutorial-section">
         <h2>你也想像网页一样开发网站？</h2>
         <p>
@@ -533,23 +326,23 @@ p {
         <a href="https://www.runoob.com/html/html-intro.html" target="_blank" class="runoob-link">runoob.com</a>
     </div>
 
-    <!-- 板块3：更多信息 -->
     <div class="info-section">
-        <h2>我的更多信息：</h2>
+        <h2>极夜STD 零玖玖的更多信息：</h2>
         <p>
-            姓名：夏xx 长居地：宜昌，目前14岁。<br>
-            我抖音更新的内容比较杂，每一期的口味可能都不太一样。<br>
-            如果你想问我我擅长什么：<br>
-            编程，绘画（画人除外），学习，音乐制作，各种电子设备，游戏。。。。
+            姓氏：夏 现居于宜昌，10月2日生日，目前14岁。<br>
+            我更新的内容比较杂，每一期的口味可能都不太一样。<br>
+            抖音数据：<br>
+            点赞量：2.4万 粉丝量：1232<br><br>
+            数据及网页更新时间：12/02<br>
+            
         </p>
     </div>
 
-    <!-- 聊天室按钮 -->
     <a href="happychat.html" class="chat-btn" target="_blank">聊天室(废弃)</a>
 </div>
 
 <div class="construction-toast">
-    🚧 网站建设中，聊天室功能即将上线
+    网站建设中，聊天室功能即将上线
 </div>
 
 </body>
