@@ -21,6 +21,44 @@ body {
     position: relative;
 }
 
+/* ===== 加载欢迎遮罩：点“确定”后隐藏，正式进入 ===== */
+.welcome-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.welcome-overlay .welcome-title {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0 0 30px;
+    line-height: 1.5;
+}
+
+.welcome-btn {
+    display: inline-block;
+    padding: 12px 36px;
+    color: #111111;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.welcome-btn:hover {
+    background-color: #e5e5e5;
+}
+
 .profile-card {
     background-color: #ffffff;
     border-radius: 12px;
@@ -158,6 +196,16 @@ p {
 
 /* ===== 移动端适配 ===== */
 @media (max-width: 768px) {
+    .welcome-overlay .welcome-title {
+        font-size: 22px;
+        margin-bottom: 24px;
+    }
+
+    .welcome-btn {
+        font-size: 15px;
+        padding: 10px 30px;
+    }
+
     .profile-card {
         max-width: 95%;
         padding: 24px 14px;
@@ -219,6 +267,10 @@ p {
 }
 
 @media (max-width: 480px) {
+    .welcome-overlay .welcome-title {
+        font-size: 19px;
+    }
+
     .profile-card {
         padding: 20px 10px;
         margin: 20px auto 20px;
@@ -250,6 +302,12 @@ p {
 </head>
 
 <body>
+
+<!-- 加载欢迎遮罩 -->
+<div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-title">欢迎来到极夜官方网站！</div>
+    <button class="welcome-btn" onclick="enterSite()">确定</button>
+</div>
 
 <div class="profile-card">
     <img src="123.jpg" alt="头像" class="avatar">
@@ -294,8 +352,8 @@ p {
             不会单删，但若长时间进行骚扰我将屏蔽；<br>
             严重的拉黑并视为敌对目标。<br>
             抖音数据：<br>
-            点赞量：2.4万 粉丝量：1232<br><br>
-            数据及网页更新时间：12/03<br>
+            点赞量：2.5万 粉丝量：1241<br><br>
+            数据及网页更新时间：12/05<br>
             
         </p>
     </div>
@@ -306,6 +364,13 @@ p {
 <div class="construction-toast">
     网站建设中，聊天室功能即将上线
 </div>
+
+<script>
+function enterSite() {
+    var overlay = document.getElementById('welcomeOverlay');
+    overlay.style.display = 'none';
+}
+</script>
 
 </body>
 </html>
