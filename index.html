@@ -27,7 +27,7 @@ body {
     to   { opacity: 1; }
 }
 
-/* ===== 加载欢迎遮罩：点“确定”后隐藏，正式进入 ===== */
+/* ===== 加载欢迎遮罩：加载时淡入，点“确定”后淡出并隐藏 ===== */
 .welcome-overlay {
     position: fixed;
     inset: 0;
@@ -40,6 +40,11 @@ body {
     z-index: 1000;
     padding: 20px;
     animation: fadeIn 0.5s ease both;
+    transition: opacity 0.25s ease;
+}
+
+.welcome-overlay.hide {
+    opacity: 0;
 }
 
 .welcome-overlay .welcome-title {
@@ -68,6 +73,61 @@ body {
     background-color: #e5e5e5;
 }
 
+/* ===== 页面内容默认透明，点击“确定”（body 加 entered）后才开始淡入 ===== */
+.profile-card,
+.profile-card .avatar,
+.profile-card h1,
+.profile-card > p,
+.contact-section,
+.planet-section,
+.tutorial-section,
+.info-section,
+.chat-btn,
+.construction-toast {
+    opacity: 0;
+}
+
+body.entered .profile-card {
+    animation: fadeIn 0.7s ease both;
+}
+
+body.entered .profile-card .avatar {
+    animation: fadeIn 0.6s ease 0.1s both;
+}
+
+body.entered .profile-card h1 {
+    animation: fadeIn 0.6s ease 0.2s both;
+}
+
+body.entered .profile-card > p {
+    animation: fadeIn 0.6s ease 0.3s both;
+}
+
+body.entered .contact-section {
+    animation: fadeIn 0.6s ease 0.45s both;
+}
+
+body.entered .planet-section {
+    animation: fadeIn 0.6s ease 0.6s both;
+}
+
+body.entered .tutorial-section {
+    animation: fadeIn 0.6s ease 0.75s both;
+}
+
+body.entered .info-section {
+    animation: fadeIn 0.6s ease 0.9s both;
+}
+
+body.entered .chat-btn {
+    animation: fadeIn 0.6s ease 1.05s both;
+}
+
+body.entered .construction-toast {
+    animation: fadeIn 0.6s ease 1.2s both;
+}
+
+/* ===== 卡片与内容样式（与上一版一致） ===== */
 .profile-card {
     background-color: #ffffff;
     border-radius: 12px;
@@ -79,7 +139,6 @@ body {
     margin: 50px auto 40px;
     position: relative;
     z-index: 1;
-    animation: fadeIn 0.7s ease both;
 }
 
 .avatar {
@@ -89,14 +148,12 @@ body {
     object-fit: cover;
     margin-bottom: 20px;
     border: 3px solid #111111;
-    animation: fadeIn 0.6s ease 0.1s both;
 }
 
 h1 {
     margin: 0;
     color: #111111;
     font-size: 28px;
-    animation: fadeIn 0.6s ease 0.2s both;
 }
 
 p {
@@ -104,11 +161,6 @@ p {
     line-height: 1.8;
     margin-top: 18px;
     font-size: 16px;
-}
-
-/* 卡片顶部简介段落淡入 */
-.profile-card > p {
-    animation: fadeIn 0.6s ease 0.3s both;
 }
 
 .strike-through {
@@ -134,7 +186,6 @@ p {
     margin-top: 30px;
     padding-top: 24px;
     border-top: 1px solid rgba(0,0,0,0.12);
-    animation: fadeIn 0.6s ease 0.45s both;
 }
 
 .contact-section p {
@@ -144,26 +195,13 @@ p {
     margin: 0;
 }
 
-/* ===== 各内容板块：错峰淡入 ===== */
-.planet-section {
-    margin: 30px auto 10px;
-    padding: 20px 15px 5px;
-    border-top: 1px solid rgba(0,0,0,0.12);
-    animation: fadeIn 0.6s ease 0.6s both;
-}
-
-.tutorial-section {
-    margin: 30px auto 10px;
-    padding: 20px 15px 5px;
-    border-top: 1px solid rgba(0,0,0,0.12);
-    animation: fadeIn 0.6s ease 0.75s both;
-}
-
+/* ===== 各内容板块 ===== */
+.planet-section,
+.tutorial-section,
 .info-section {
     margin: 30px auto 10px;
     padding: 20px 15px 5px;
     border-top: 1px solid rgba(0,0,0,0.12);
-    animation: fadeIn 0.6s ease 0.9s both;
 }
 
 .planet-section p,
@@ -206,7 +244,6 @@ p {
     background-color: #ffffff;
     border: 1px solid #111111;
     border-radius: 8px;
-    animation: fadeIn 0.6s ease 1.05s both;
 }
 
 .chat-btn:hover {
@@ -224,7 +261,6 @@ p {
     font-size: 13px;
     color: #111111;
     z-index: 999;
-    animation: fadeIn 0.6s ease 1.2s both;
 }
 
 /* ===== 移动端适配 ===== */
@@ -336,10 +372,15 @@ p {
 @media (prefers-reduced-motion: reduce) {
     .welcome-overlay,
     .welcome-overlay .welcome-title,
-    .welcome-btn,
+    .welcome-btn {
+        animation: none;
+        opacity: 1;
+        transition: none;
+    }
+
     .profile-card,
-    .avatar,
-    h1,
+    .profile-card .avatar,
+    .profile-card h1,
     .profile-card > p,
     .contact-section,
     .planet-section,
@@ -347,8 +388,8 @@ p {
     .info-section,
     .chat-btn,
     .construction-toast {
-        animation: none;
         opacity: 1;
+        animation: none !important;
     }
 }
 </style>
@@ -421,7 +462,11 @@ p {
 <script>
 function enterSite() {
     var overlay = document.getElementById('welcomeOverlay');
-    overlay.style.display = 'none';
+    overlay.classList.add('hide');
+    document.body.classList.add('entered');
+    setTimeout(function () {
+        overlay.style.display = 'none';
+    }, 250);
 }
 </script>
 
