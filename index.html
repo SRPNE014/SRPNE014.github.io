@@ -6,7 +6,6 @@
 <title>极夜官方网站</title>
 
 <style>
-/* ===== 背景：纯黑，仅保留淡入 ===== */
 body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     background: #000000;
@@ -21,13 +20,11 @@ body {
     position: relative;
 }
 
-/* ===== 通用淡入：只动 opacity，不触发重排，功耗低 ===== */
 @keyframes fadeIn {
     from { opacity: 0; }
     to   { opacity: 1; }
 }
 
-/* ===== 加载欢迎遮罩：加载时淡入，点“确定”后淡出并隐藏 ===== */
 .welcome-overlay {
     position: fixed;
     inset: 0;
@@ -73,7 +70,6 @@ body {
     background-color: #e5e5e5;
 }
 
-/* ===== 页面内容默认透明，点击“确定”（body 加 entered）后才开始淡入 ===== */
 .profile-card,
 .profile-card .avatar,
 .profile-card h1,
@@ -127,7 +123,6 @@ body.entered .construction-toast {
     animation: fadeIn 0.6s ease 1.2s both;
 }
 
-/* ===== 卡片与内容样式（与上一版一致） ===== */
 .profile-card {
     background-color: #ffffff;
     border-radius: 12px;
@@ -167,7 +162,6 @@ p {
     text-decoration: line-through;
 }
 
-/* ===== 小标题统一风格：黑色下划线 ===== */
 .contact-section h2,
 .planet-section h2,
 .tutorial-section h2,
@@ -181,7 +175,6 @@ p {
     border-bottom: 2.5px solid #111111;
 }
 
-/* ===== 联系板块 ===== */
 .contact-section {
     margin-top: 30px;
     padding-top: 24px;
@@ -195,7 +188,6 @@ p {
     margin: 0;
 }
 
-/* ===== 各内容板块 ===== */
 .planet-section,
 .tutorial-section,
 .info-section {
@@ -263,7 +255,6 @@ p {
     z-index: 999;
 }
 
-/* ===== 移动端适配 ===== */
 @media (max-width: 768px) {
     .welcome-overlay .welcome-title {
         font-size: 22px;
@@ -368,7 +359,6 @@ p {
     }
 }
 
-/* ===== 无障碍：系统要求减少动态时，直接显示，不做淡入 ===== */
 @media (prefers-reduced-motion: reduce) {
     .welcome-overlay,
     .welcome-overlay .welcome-title,
@@ -397,10 +387,9 @@ p {
 
 <body>
 
-<!-- 加载欢迎遮罩 -->
 <div class="welcome-overlay" id="welcomeOverlay">
     <div class="welcome-title">欢迎来到极夜官方网站！</div>
-    <button class="welcome-btn" onclick="enterSite()">确定</button>
+    <button class="welcome-btn" onclick="enterSite()">点我进入</button>
 </div>
 
 <div class="profile-card">
