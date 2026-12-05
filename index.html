@@ -6,7 +6,7 @@
 <title>极夜官方网站</title>
 
 <style>
-/* ===== 背景：纯黑，无任何动画 ===== */
+/* ===== 背景：纯黑，仅保留淡入 ===== */
 body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     background: #000000;
@@ -21,6 +21,12 @@ body {
     position: relative;
 }
 
+/* ===== 通用淡入：只动 opacity，不触发重排，功耗低 ===== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
 /* ===== 加载欢迎遮罩：点“确定”后隐藏，正式进入 ===== */
 .welcome-overlay {
     position: fixed;
@@ -33,6 +39,7 @@ body {
     text-align: center;
     z-index: 1000;
     padding: 20px;
+    animation: fadeIn 0.5s ease both;
 }
 
 .welcome-overlay .welcome-title {
@@ -41,6 +48,7 @@ body {
     font-weight: bold;
     margin: 0 0 30px;
     line-height: 1.5;
+    animation: fadeIn 0.6s ease 0.15s both;
 }
 
 .welcome-btn {
@@ -53,6 +61,7 @@ body {
     border: 1px solid #ffffff;
     border-radius: 6px;
     cursor: pointer;
+    animation: fadeIn 0.6s ease 0.35s both;
 }
 
 .welcome-btn:hover {
@@ -70,6 +79,7 @@ body {
     margin: 50px auto 40px;
     position: relative;
     z-index: 1;
+    animation: fadeIn 0.7s ease both;
 }
 
 .avatar {
@@ -79,12 +89,14 @@ body {
     object-fit: cover;
     margin-bottom: 20px;
     border: 3px solid #111111;
+    animation: fadeIn 0.6s ease 0.1s both;
 }
 
 h1 {
     margin: 0;
     color: #111111;
     font-size: 28px;
+    animation: fadeIn 0.6s ease 0.2s both;
 }
 
 p {
@@ -92,6 +104,11 @@ p {
     line-height: 1.8;
     margin-top: 18px;
     font-size: 16px;
+}
+
+/* 卡片顶部简介段落淡入 */
+.profile-card > p {
+    animation: fadeIn 0.6s ease 0.3s both;
 }
 
 .strike-through {
@@ -117,6 +134,7 @@ p {
     margin-top: 30px;
     padding-top: 24px;
     border-top: 1px solid rgba(0,0,0,0.12);
+    animation: fadeIn 0.6s ease 0.45s both;
 }
 
 .contact-section p {
@@ -126,13 +144,26 @@ p {
     margin: 0;
 }
 
-/* ===== 各内容板块 ===== */
-.planet-section,
-.tutorial-section,
+/* ===== 各内容板块：错峰淡入 ===== */
+.planet-section {
+    margin: 30px auto 10px;
+    padding: 20px 15px 5px;
+    border-top: 1px solid rgba(0,0,0,0.12);
+    animation: fadeIn 0.6s ease 0.6s both;
+}
+
+.tutorial-section {
+    margin: 30px auto 10px;
+    padding: 20px 15px 5px;
+    border-top: 1px solid rgba(0,0,0,0.12);
+    animation: fadeIn 0.6s ease 0.75s both;
+}
+
 .info-section {
     margin: 30px auto 10px;
     padding: 20px 15px 5px;
     border-top: 1px solid rgba(0,0,0,0.12);
+    animation: fadeIn 0.6s ease 0.9s both;
 }
 
 .planet-section p,
@@ -175,6 +206,7 @@ p {
     background-color: #ffffff;
     border: 1px solid #111111;
     border-radius: 8px;
+    animation: fadeIn 0.6s ease 1.05s both;
 }
 
 .chat-btn:hover {
@@ -192,6 +224,7 @@ p {
     font-size: 13px;
     color: #111111;
     z-index: 999;
+    animation: fadeIn 0.6s ease 1.2s both;
 }
 
 /* ===== 移动端适配 ===== */
@@ -298,6 +331,26 @@ p {
         font-size: 13px;
     }
 }
+
+/* ===== 无障碍：系统要求减少动态时，直接显示，不做淡入 ===== */
+@media (prefers-reduced-motion: reduce) {
+    .welcome-overlay,
+    .welcome-overlay .welcome-title,
+    .welcome-btn,
+    .profile-card,
+    .avatar,
+    h1,
+    .profile-card > p,
+    .contact-section,
+    .planet-section,
+    .tutorial-section,
+    .info-section,
+    .chat-btn,
+    .construction-toast {
+        animation: none;
+        opacity: 1;
+    }
+}
 </style>
 </head>
 
@@ -352,7 +405,7 @@ p {
             不会单删，但若长时间进行骚扰我将屏蔽；<br>
             严重的拉黑并视为敌对目标。<br>
             抖音数据：<br>
-            点赞量：2.5万 粉丝量：1241<br><br>
+            点赞量：2.4万 粉丝量：1232<br><br>
             数据及网页更新时间：12/05<br>
             
         </p>
