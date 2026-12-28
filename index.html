@@ -12,7 +12,6 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#000;mar
 @keyframes glowPulse{0%,100%{box-shadow:0 0 14px rgba(0,229,255,.45),inset 0 0 8px rgba(0,229,255,.15)}50%{box-shadow:0 0 32px rgba(0,229,255,.85),inset 0 0 16px rgba(0,229,255,.3)}}
 @keyframes borderFlow{0%{background-position:0 0}100%{background-position:200% 0}}
 #bgFx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-#topFx{position:fixed;inset:0;width:100%;height:100%;z-index:2000;pointer-events:none}
 .welcome-overlay{position:fixed;inset:0;background:rgba(0,3,10,.16);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:1000;padding:20px;animation:fadeIn .5s ease both;transition:opacity .4s ease;overflow:hidden}
 .welcome-overlay::before{content:"";position:absolute;left:0;width:100%;height:90px;background:linear-gradient(transparent,rgba(0,229,255,.14),transparent);animation:scan 4s linear infinite;pointer-events:none}
 .welcome-overlay.hide{opacity:0;pointer-events:none}
@@ -82,43 +81,36 @@ p{color:#444;line-height:1.8;margin-top:18px;font-size:16px}
   <a href="happychat.html" class="chat-btn" target="_blank">聊天室(废弃)</a>
 </div>
 <div class="construction-toast">网站建设中，聊天室功能即将上线</div>
-<canvas id="topFx"></canvas>
 <script>
 (function(){
   var ov=document.getElementById('welcomeOverlay'),done=false;
   window.enterSite=function(){if(done)return;done=true;document.body.classList.add('entered');if(ov){ov.classList.add('hide');setTimeout(function(){ov.style.display='none'},400)}};
   var btn=document.getElementById('enterBtn');if(btn)btn.addEventListener('click',window.enterSite);
   try{
-    var bg=document.getElementById('bgFx'),bc=bg.getContext('2d'),tp=document.getElementById('topFx'),tc=tp.getContext('2d');
-    var W,H,stars=[],rings=[],sparks=[],mx=innerWidth/2,my=innerHeight/2,boost=0,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var bg=document.getElementById('bgFx'),bc=bg.getContext('2d');
+    var W,H,stars=[],mx=innerWidth/2,my=innerHeight/2,last=0,drawn=false,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var geos=[{px:.16,py:.24,r:115,n:6,c:'0,229,255'},{px:.84,py:.22,r:130,n:3,c:'123,97,255'},{px:.14,py:.78,r:125,n:4,c:'123,97,255'},{px:.86,py:.78,r:110,n:6,c:'0,229,255'},{px:.5,py:.5,r:290,n:6,c:'0,229,255'},{px:.5,py:.5,r:225,n:3,c:'123,97,255'}];
-    function resize(){W=bg.width=tp.width=innerWidth;H=bg.height=tp.height=innerHeight;stars=Array.from({length:90},function(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()*1.6+.8}})}
+    function resize(){W=bg.width=innerWidth;H=bg.height=innerHeight;drawn=false;stars=Array.from({length:90},function(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()*1.6+.8}})}
     addEventListener('resize',resize);resize();
     addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY});
-    addEventListener('pointerdown',function(e){boost=1.4;var x=e.clientX,y=e.clientY;for(var k=0;k<3;k++)rings.push({x:x,y:y,r:10+k*22,a:1,n:k%2?4:6,rot:Math.random()*3});for(var i=0;i<36;i++){var a=Math.random()*6.283,s=Math.random()*6+2;sparks.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,a:1,s:Math.random()*5+2,rot:Math.random()*6})}});
     function poly(c,x,y,r,n,rot){c.beginPath();for(var i=0;i<=n;i++){var a=rot+i*6.283/n;if(i)c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);else c.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}}
     function loop(t){
-      bc.clearRect(0,0,W,H);tc.clearRect(0,0,W,H);boost*=.93;
+      requestAnimationFrame(loop);
+      if(document.hidden||t-last<33||(rm&&drawn))return;last=t;drawn=true;
+      bc.clearRect(0,0,W,H);
       var off=rm?0:(t/55)%44;bc.strokeStyle='rgba(0,229,255,.1)';bc.lineWidth=1;bc.beginPath();
       for(var x=-44+off;x<W;x+=44){bc.moveTo(x,0);bc.lineTo(x,H)}
       for(var y=-44+off;y<H;y+=44){bc.moveTo(0,y);bc.lineTo(W,y)}
       bc.stroke();
-      bc.save();bc.shadowBlur=12;
       geos.forEach(function(g,idx){
-        var rot=(rm?0:t*.00045)*(idx%2?1:-1)+idx,sc=1+boost*.22;
-        var gx=g.px*W+(mx-W/2)*(.02+idx*.008),gy=g.py*H+(my-H/2)*(.02+idx*.008),r=g.r*(W<600?.68:1)*sc;
-        bc.shadowColor='rgba('+g.c+',.8)';bc.strokeStyle='rgba('+g.c+','+(idx>=4?.28:.55+boost*.2)+')';bc.lineWidth=idx>=4?1.4:2;
+        var rot=(rm?0:t*.00045)*(idx%2?1:-1)+idx;
+        var gx=g.px*W+(mx-W/2)*(.02+idx*.008),gy=g.py*H+(my-H/2)*(.02+idx*.008),r=g.r*(W<600?.68:1);
+        bc.strokeStyle='rgba('+g.c+','+(idx>=4?.32:.72)+')';bc.lineWidth=idx>=4?1.4:2;
         poly(bc,gx,gy,r,g.n,rot);bc.stroke();poly(bc,gx,gy,r*.62,g.n,-rot*1.4);bc.stroke();
         for(var i=0;i<g.n;i++){var a=rot+i*6.283/g.n,vx=gx+Math.cos(a)*r,vy=gy+Math.sin(a)*r;bc.beginPath();bc.moveTo(gx+Math.cos(a)*r*.62,gy+Math.sin(a)*r*.62);bc.lineTo(vx,vy);bc.stroke();
-          var dx=mx-vx,dy=my-vy;if(dx*dx+dy*dy<67600){bc.strokeStyle='rgba(0,229,255,.5)';bc.beginPath();bc.moveTo(vx,vy);bc.lineTo(mx,my);bc.stroke();bc.strokeStyle='rgba('+g.c+','+(idx>=4?.28:.55)+')'}}
+          var dx=mx-vx,dy=my-vy;if(dx*dx+dy*dy<67600){bc.strokeStyle='rgba(0,229,255,.5)';bc.beginPath();bc.moveTo(vx,vy);bc.lineTo(mx,my);bc.stroke();bc.strokeStyle='rgba('+g.c+','+(idx>=4?.32:.72)+')'}}
       });
-      bc.restore();
       bc.fillStyle='rgba(0,229,255,.75)';for(var s of stars){if(!rm){s.x=(s.x+s.vx+W)%W;s.y=(s.y+s.vy+H)%H}bc.beginPath();bc.arc(s.x,s.y,s.r,0,6.283);bc.fill()}
-      tc.save();tc.shadowColor='#00e5ff';tc.shadowBlur=16;
-      rings=rings.filter(function(r){return r.a>.03});for(var r of rings){r.r+=4.5;r.a*=.92;r.rot+=.05;tc.strokeStyle='rgba(0,229,255,'+r.a+')';tc.lineWidth=3;poly(tc,r.x,r.y,r.r,r.n,r.rot);tc.stroke();tc.strokeStyle='rgba(123,97,255,'+r.a+')';poly(tc,r.x,r.y,r.r*.65,r.n,-r.rot);tc.stroke()}
-      sparks=sparks.filter(function(p){return p.a>.04});for(var p of sparks){p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96;p.a*=.94;p.rot+=.15;tc.save();tc.translate(p.x,p.y);tc.rotate(p.rot);tc.fillStyle='rgba(0,229,255,'+p.a+')';tc.fillRect(-p.s/2,-p.s/2,p.s,p.s);tc.restore()}
-      tc.restore();
-      requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
   }catch(err){console.warn('背景特效未运行，但不影响进入网页：',err)}
