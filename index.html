@@ -12,12 +12,11 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#000;mar
 @keyframes glowPulse{0%,100%{box-shadow:0 0 12px rgba(0,229,255,.35),inset 0 0 8px rgba(0,229,255,.12)}50%{box-shadow:0 0 26px rgba(0,229,255,.7),inset 0 0 14px rgba(0,229,255,.25)}}
 @keyframes borderFlow{0%{background-position:0 0}100%{background-position:200% 0}}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.welcome-overlay{position:fixed;inset:0;background:rgba(0,3,8,.92);backdrop-filter:blur(4px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:1000;padding:20px;animation:fadeIn .5s ease both;transition:opacity .25s ease;overflow:hidden}
+.welcome-overlay{position:fixed;inset:0;background:rgba(0,3,8,.38);backdrop-filter:blur(1.5px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:1000;padding:20px;animation:fadeIn .5s ease both;transition:opacity .35s ease;overflow:hidden}
 .welcome-overlay::before{content:"";position:absolute;left:0;width:100%;height:90px;background:linear-gradient(transparent,rgba(0,229,255,.12),transparent);animation:scan 4s linear infinite;pointer-events:none}
-.welcome-overlay::after{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(0,229,255,.18);border-radius:50%;box-shadow:0 0 0 35px rgba(0,229,255,.03),0 0 0 75px rgba(0,229,255,.02);animation:glowPulse 3s ease-in-out infinite;pointer-events:none}
-.welcome-overlay.hide{opacity:0}
-.welcome-overlay .welcome-title{position:relative;z-index:1;color:#fff;font-size:26px;font-weight:bold;letter-spacing:3px;margin:0 0 30px;line-height:1.5;text-shadow:0 0 12px rgba(0,229,255,.8),0 0 32px rgba(0,229,255,.35);animation:fadeIn .6s ease .15s both}
-.welcome-btn{position:relative;z-index:1;display:inline-block;padding:12px 36px;color:#111;font-size:16px;font-weight:bold;background:#fff;border:1px solid #fff;border-radius:6px;cursor:pointer;letter-spacing:2px;transition:transform .2s,box-shadow .2s,color .2s;animation:fadeIn .6s ease .35s both,glowPulse 2.6s ease-in-out infinite}
+.welcome-overlay.hide{opacity:0;pointer-events:none}
+.welcome-overlay .welcome-title{position:relative;z-index:2;color:#fff;font-size:26px;font-weight:bold;letter-spacing:3px;margin:0 0 30px;line-height:1.5;text-shadow:0 0 12px rgba(0,229,255,.9),0 0 32px rgba(0,229,255,.45);animation:fadeIn .6s ease .15s both}
+.welcome-btn{position:relative;z-index:2;display:inline-block;padding:12px 36px;color:#111;font-size:16px;font-weight:bold;background:#fff;border:1px solid #fff;border-radius:6px;cursor:pointer;letter-spacing:2px;transition:transform .2s,box-shadow .2s;animation:fadeIn .6s ease .35s both,glowPulse 2.6s ease-in-out infinite}
 .welcome-btn:hover{background:#eaffff;transform:translateY(-2px);box-shadow:0 0 28px rgba(0,229,255,.9)}
 .profile-card,.profile-card .avatar,.profile-card h1,.profile-card>p,.contact-section,.planet-section,.tutorial-section,.info-section,.chat-btn,.construction-toast{opacity:0}
 body.entered .profile-card{animation:fadeIn .7s ease both}
@@ -28,7 +27,7 @@ body.entered .contact-section{animation:fadeIn .6s ease .45s both}
 body.entered .planet-section{animation:fadeIn .6s ease .6s both}
 body.entered .tutorial-section{animation:fadeIn .6s ease .75s both}
 body.entered .info-section{animation:fadeIn .6s ease .9s both}
-body.entered .chat-btn{animation:fadeIn 1.05s ease 1.05s both}
+body.entered .chat-btn{animation:fadeIn .6s ease 1.05s both}
 body.entered .construction-toast{animation:fadeIn .6s ease 1.2s both}
 .profile-card{background-color:#fff;border:1px solid rgba(0,229,255,.65);border-radius:12px;box-shadow:0 0 35px rgba(0,229,255,.22),0 10px 40px rgba(0,0,0,.45);max-width:920px;width:90%;text-align:center;padding:40px 30px;margin:50px auto 40px;position:relative;z-index:1;overflow:hidden}
 .profile-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,#00e5ff,#7b61ff,#00e5ff,transparent);background-size:200% 100%;animation:borderFlow 4s linear infinite}
@@ -48,7 +47,7 @@ p{color:#444;line-height:1.8;margin-top:18px;font-size:16px}
 .construction-toast{position:fixed;right:20px;bottom:20px;background-color:#fff;border:1px solid #00b8d4;padding:10px 14px;border-radius:8px;font-size:13px;color:#111;box-shadow:0 0 18px rgba(0,229,255,.35);z-index:999}
 @media (max-width:768px){.welcome-overlay .welcome-title{font-size:22px;margin-bottom:24px}.welcome-btn{font-size:15px;padding:10px 30px}.profile-card{max-width:95%;padding:24px 14px;margin:30px auto}.avatar{width:96px;height:96px}h1{font-size:22px}p{font-size:14px;line-height:1.7}.contact-section{margin-top:22px;padding-top:18px}.contact-section h2,.planet-section h2,.tutorial-section h2,.info-section h2{font-size:17px}.contact-section p,.planet-section p,.tutorial-section p,.info-section p{font-size:14px;line-height:1.8}.planet-link,.runoob-link{font-size:13px;padding:8px 18px}.chat-btn{font-size:14px;padding:12px 24px}.construction-toast{right:12px;bottom:12px;font-size:12px;padding:8px 10px;max-width:calc(100% - 24px)}}
 @media (max-width:480px){.welcome-overlay .welcome-title{font-size:19px}.profile-card{padding:20px 10px;margin:20px auto}h1{font-size:20px}p{font-size:13px}.contact-section h2,.planet-section h2,.tutorial-section h2,.info-section h2{font-size:16px}.contact-section p,.planet-section p,.tutorial-section p,.info-section p{font-size:13px}}
-@media (prefers-reduced-motion:reduce){.welcome-overlay,.welcome-overlay::before,.welcome-overlay::after,.welcome-overlay .welcome-title,.welcome-btn,.profile-card::before{animation:none!important;opacity:1;transition:none}.profile-card,.profile-card .avatar,.profile-card h1,.profile-card>p,.contact-section,.planet-section,.tutorial-section,.info-section,.chat-btn,.construction-toast{opacity:1;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.welcome-overlay,.welcome-overlay::before,.welcome-btn,.profile-card::before{animation:none!important;opacity:1;transition:none}.profile-card,.profile-card .avatar,.profile-card h1,.profile-card>p,.contact-section,.planet-section,.tutorial-section,.info-section,.chat-btn,.construction-toast{opacity:1;animation:none!important}}
 </style>
 </head>
 <body>
@@ -77,34 +76,4 @@ p{color:#444;line-height:1.8;margin-top:18px;font-size:16px}
   </div>
   <div class="info-section">
     <h2>极夜STD 零玖玖的更多信息：</h2>
-    <p>姓名：夏xx 10月2日生日。<br>本人社交情况良好，放心加我，<br>不会单删，但若长时间进行骚扰我将屏蔽；<br>严重的拉黑并视为敌对目标。<br>抖音数据：<br>点赞量：2.5万 粉丝量：1280<br><br>数据及网页更新时间：12/21</p>
-  </div>
-  <a href="happychat.html" class="chat-btn" target="_blank">聊天室(废弃)</a>
-</div>
-<div class="construction-toast">网站建设中，聊天室功能即将上线</div>
-<script>
-function enterSite(){var o=document.getElementById('welcomeOverlay');o.classList.add('hide');document.body.classList.add('entered');setTimeout(function(){o.style.display='none'},250)}
-const cv=document.getElementById('bg'),ctx=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W,H,stars=[],rings=[],sparks=[],mx=-999,my=-999;
-function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:Math.min(85,Math.floor(W/15))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.4+.7}))}
-addEventListener('resize',resize);resize();
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
-addEventListener('pointerdown',e=>{if(rm)return;rings.push({x:e.clientX,y:e.clientY,r:4,a:1});for(let i=0;i<22;i++){let a=Math.random()*6.283,s=Math.random()*4.5+1.5;sparks.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*s,vy:Math.sin(a)*s,a:1,r:Math.random()*2+1})}});
-function loop(t){
-  ctx.clearRect(0,0,W,H);
-  let off=rm?0:(t/50)%40;ctx.strokeStyle='rgba(0,229,255,.055)';ctx.lineWidth=1;ctx.beginPath();
-  for(let x=-40+off;x<W;x+=40){ctx.moveTo(x,0);ctx.lineTo(x,H)}
-  for(let y=-40+off;y<H;y+=40){ctx.moveTo(0,y);ctx.lineTo(W,y)}
-  ctx.stroke();
-  for(let i=0;i<stars.length;i++){let s=stars[i];if(!rm){s.x=(s.x+s.vx+W)%W;s.y=(s.y+s.vy+H)%H}
-    ctx.fillStyle='rgba(0,229,255,.65)';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();
-    for(let j=i+1;j<stars.length;j++){let b=stars[j],dx=s.x-b.x,dy=s.y-b.y,d=dx*dx+dy*dy;if(d<15000){ctx.strokeStyle=`rgba(0,229,255,${(1-d/15000)*.18})`;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
-    let mdx=s.x-mx,mdy=s.y-my,md=mdx*mdx+mdy*mdy;if(md<25600){ctx.strokeStyle=`rgba(123,97,255,${(1-md/25600)*.4})`;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(mx,my);ctx.stroke()}}
-  rings=rings.filter(r=>r.a>.02);for(let r of rings){r.r+=3.2;r.a*=.93;ctx.strokeStyle=`rgba(0,229,255,${r.a})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,6.283);ctx.stroke();ctx.strokeStyle=`rgba(123,97,255,${r.a*.6})`;ctx.beginPath();ctx.arc(r.x,r.y,r.r*.65,0,6.283);ctx.stroke()}
-  sparks=sparks.filter(p=>p.a>.03);for(let p of sparks){p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96;p.a*=.94;ctx.fillStyle=`rgba(0,229,255,${p.a})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}
-  if(!rm)requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-</script>
-</body>
-</html>
+    <p>姓名：夏xx 10月2日生日。<br>本人社交情况良好，放心加我，<br>不会单删，但若长时间进行骚扰我将屏蔽；<br>严重的拉黑并视为敌对目标。<br>抖音数据：<br>点赞量：2.5万 粉丝量：1280<br><br>数据
