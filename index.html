@@ -4,460 +4,107 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>极夜官方网站</title>
-
 <style>
-body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    background: #000000;
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    overflow-x: hidden;
-    overflow-y: auto;
-    position: relative;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-.welcome-overlay {
-    position: fixed;
-    inset: 0;
-    background: #000000;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    z-index: 1000;
-    padding: 20px;
-    animation: fadeIn 0.5s ease both;
-    transition: opacity 0.25s ease;
-}
-
-.welcome-overlay.hide {
-    opacity: 0;
-}
-
-.welcome-overlay .welcome-title {
-    color: #ffffff;
-    font-size: 26px;
-    font-weight: bold;
-    margin: 0 0 30px;
-    line-height: 1.5;
-    animation: fadeIn 0.6s ease 0.15s both;
-}
-
-.welcome-btn {
-    display: inline-block;
-    padding: 12px 36px;
-    color: #111111;
-    font-size: 16px;
-    font-weight: bold;
-    background-color: #ffffff;
-    border: 1px solid #ffffff;
-    border-radius: 6px;
-    cursor: pointer;
-    animation: fadeIn 0.6s ease 0.35s both;
-}
-
-.welcome-btn:hover {
-    background-color: #e5e5e5;
-}
-
-.profile-card,
-.profile-card .avatar,
-.profile-card h1,
-.profile-card > p,
-.contact-section,
-.planet-section,
-.tutorial-section,
-.info-section,
-.chat-btn,
-.construction-toast {
-    opacity: 0;
-}
-
-body.entered .profile-card {
-    animation: fadeIn 0.7s ease both;
-}
-
-body.entered .profile-card .avatar {
-    animation: fadeIn 0.6s ease 0.1s both;
-}
-
-body.entered .profile-card h1 {
-    animation: fadeIn 0.6s ease 0.2s both;
-}
-
-body.entered .profile-card > p {
-    animation: fadeIn 0.6s ease 0.3s both;
-}
-
-body.entered .contact-section {
-    animation: fadeIn 0.6s ease 0.45s both;
-}
-
-body.entered .planet-section {
-    animation: fadeIn 0.6s ease 0.6s both;
-}
-
-body.entered .tutorial-section {
-    animation: fadeIn 0.6s ease 0.75s both;
-}
-
-body.entered .info-section {
-    animation: fadeIn 0.6s ease 0.9s both;
-}
-
-body.entered .chat-btn {
-    animation: fadeIn 0.6s ease 1.05s both;
-}
-
-body.entered .construction-toast {
-    animation: fadeIn 0.6s ease 1.2s both;
-}
-
-.profile-card {
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.35);
-    max-width: 920px;
-    width: 90%;
-    text-align: center;
-    padding: 40px 30px;
-    margin: 50px auto 40px;
-    position: relative;
-    z-index: 1;
-}
-
-.avatar {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 20px;
-    border: 3px solid #111111;
-}
-
-h1 {
-    margin: 0;
-    color: #111111;
-    font-size: 28px;
-}
-
-p {
-    color: #444444;
-    line-height: 1.8;
-    margin-top: 18px;
-    font-size: 16px;
-}
-
-.strike-through {
-    text-decoration: line-through;
-}
-
-.contact-section h2,
-.planet-section h2,
-.tutorial-section h2,
-.info-section h2 {
-    margin: 0 0 12px 0;
-    color: #111111;
-    font-size: 19px;
-    font-weight: bold;
-    display: inline-block;
-    padding-bottom: 4px;
-    border-bottom: 2.5px solid #111111;
-}
-
-.contact-section {
-    margin-top: 30px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(0,0,0,0.12);
-}
-
-.contact-section p {
-    color: #444444;
-    font-size: 15px;
-    line-height: 2;
-    margin: 0;
-}
-
-.planet-section,
-.tutorial-section,
-.info-section {
-    margin: 30px auto 10px;
-    padding: 20px 15px 5px;
-    border-top: 1px solid rgba(0,0,0,0.12);
-}
-
-.planet-section p,
-.tutorial-section p,
-.info-section p {
-    color: #444444;
-    font-size: 15px;
-    line-height: 1.9;
-    margin: 8px 0 15px;
-    text-align: center;
-}
-
-.planet-link,
-.runoob-link {
-    display: inline-block;
-    padding: 10px 22px;
-    color: #111111;
-    font-size: 14px;
-    font-weight: bold;
-    text-decoration: none;
-    background-color: #ffffff;
-    border: 1px solid #111111;
-    border-radius: 6px;
-}
-
-.planet-link:hover,
-.runoob-link:hover {
-    background-color: #f0f0f0;
-}
-
-.chat-btn {
-    display: block;
-    margin: 25px auto 10px;
-    padding: 14px 32px;
-    max-width: 220px;
-    color: #111111;
-    font-size: 16px;
-    font-weight: bold;
-    text-decoration: none;
-    background-color: #ffffff;
-    border: 1px solid #111111;
-    border-radius: 8px;
-}
-
-.chat-btn:hover {
-    background-color: #f0f0f0;
-}
-
-.construction-toast {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    background-color: #ffffff;
-    border: 1px solid #111111;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    color: #111111;
-    z-index: 999;
-}
-
-@media (max-width: 768px) {
-    .welcome-overlay .welcome-title {
-        font-size: 22px;
-        margin-bottom: 24px;
-    }
-
-    .welcome-btn {
-        font-size: 15px;
-        padding: 10px 30px;
-    }
-
-    .profile-card {
-        max-width: 95%;
-        padding: 24px 14px;
-        margin: 30px auto 30px;
-    }
-
-    .avatar {
-        width: 96px;
-        height: 96px;
-    }
-
-    h1 {
-        font-size: 22px;
-    }
-
-    p {
-        font-size: 14px;
-        line-height: 1.7;
-    }
-
-    .contact-section {
-        margin-top: 22px;
-        padding-top: 18px;
-    }
-
-    .contact-section h2,
-    .planet-section h2,
-    .tutorial-section h2,
-    .info-section h2 {
-        font-size: 17px;
-    }
-
-    .contact-section p,
-    .planet-section p,
-    .tutorial-section p,
-    .info-section p {
-        font-size: 14px;
-        line-height: 1.8;
-    }
-
-    .planet-link,
-    .runoob-link {
-        font-size: 13px;
-        padding: 8px 18px;
-    }
-
-    .chat-btn {
-        font-size: 14px;
-        padding: 12px 24px;
-    }
-
-    .construction-toast {
-        right: 12px;
-        bottom: 12px;
-        font-size: 12px;
-        padding: 8px 10px;
-        max-width: calc(100% - 24px);
-    }
-}
-
-@media (max-width: 480px) {
-    .welcome-overlay .welcome-title {
-        font-size: 19px;
-    }
-
-    .profile-card {
-        padding: 20px 10px;
-        margin: 20px auto 20px;
-    }
-
-    h1 {
-        font-size: 20px;
-    }
-
-    p {
-        font-size: 13px;
-    }
-
-    .contact-section h2,
-    .planet-section h2,
-    .tutorial-section h2,
-    .info-section h2 {
-        font-size: 16px;
-    }
-
-    .contact-section p,
-    .planet-section p,
-    .tutorial-section p,
-    .info-section p {
-        font-size: 13px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .welcome-overlay,
-    .welcome-overlay .welcome-title,
-    .welcome-btn {
-        animation: none;
-        opacity: 1;
-        transition: none;
-    }
-
-    .profile-card,
-    .profile-card .avatar,
-    .profile-card h1,
-    .profile-card > p,
-    .contact-section,
-    .planet-section,
-    .tutorial-section,
-    .info-section,
-    .chat-btn,
-    .construction-toast {
-        opacity: 1;
-        animation: none !important;
-    }
-}
+*{box-sizing:border-box}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#000;margin:0;padding:0;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;overflow-x:hidden;overflow-y:auto;position:relative}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scan{0%{top:-20%}100%{top:120%}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 12px rgba(0,229,255,.35),inset 0 0 8px rgba(0,229,255,.12)}50%{box-shadow:0 0 26px rgba(0,229,255,.7),inset 0 0 14px rgba(0,229,255,.25)}}
+@keyframes borderFlow{0%{background-position:0 0}100%{background-position:200% 0}}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.welcome-overlay{position:fixed;inset:0;background:rgba(0,3,8,.92);backdrop-filter:blur(4px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:1000;padding:20px;animation:fadeIn .5s ease both;transition:opacity .25s ease;overflow:hidden}
+.welcome-overlay::before{content:"";position:absolute;left:0;width:100%;height:90px;background:linear-gradient(transparent,rgba(0,229,255,.12),transparent);animation:scan 4s linear infinite;pointer-events:none}
+.welcome-overlay::after{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(0,229,255,.18);border-radius:50%;box-shadow:0 0 0 35px rgba(0,229,255,.03),0 0 0 75px rgba(0,229,255,.02);animation:glowPulse 3s ease-in-out infinite;pointer-events:none}
+.welcome-overlay.hide{opacity:0}
+.welcome-overlay .welcome-title{position:relative;z-index:1;color:#fff;font-size:26px;font-weight:bold;letter-spacing:3px;margin:0 0 30px;line-height:1.5;text-shadow:0 0 12px rgba(0,229,255,.8),0 0 32px rgba(0,229,255,.35);animation:fadeIn .6s ease .15s both}
+.welcome-btn{position:relative;z-index:1;display:inline-block;padding:12px 36px;color:#111;font-size:16px;font-weight:bold;background:#fff;border:1px solid #fff;border-radius:6px;cursor:pointer;letter-spacing:2px;transition:transform .2s,box-shadow .2s,color .2s;animation:fadeIn .6s ease .35s both,glowPulse 2.6s ease-in-out infinite}
+.welcome-btn:hover{background:#eaffff;transform:translateY(-2px);box-shadow:0 0 28px rgba(0,229,255,.9)}
+.profile-card,.profile-card .avatar,.profile-card h1,.profile-card>p,.contact-section,.planet-section,.tutorial-section,.info-section,.chat-btn,.construction-toast{opacity:0}
+body.entered .profile-card{animation:fadeIn .7s ease both}
+body.entered .profile-card .avatar{animation:fadeIn .6s ease .1s both}
+body.entered .profile-card h1{animation:fadeIn .6s ease .2s both}
+body.entered .profile-card>p{animation:fadeIn .6s ease .3s both}
+body.entered .contact-section{animation:fadeIn .6s ease .45s both}
+body.entered .planet-section{animation:fadeIn .6s ease .6s both}
+body.entered .tutorial-section{animation:fadeIn .6s ease .75s both}
+body.entered .info-section{animation:fadeIn .6s ease .9s both}
+body.entered .chat-btn{animation:fadeIn 1.05s ease 1.05s both}
+body.entered .construction-toast{animation:fadeIn .6s ease 1.2s both}
+.profile-card{background-color:#fff;border:1px solid rgba(0,229,255,.65);border-radius:12px;box-shadow:0 0 35px rgba(0,229,255,.22),0 10px 40px rgba(0,0,0,.45);max-width:920px;width:90%;text-align:center;padding:40px 30px;margin:50px auto 40px;position:relative;z-index:1;overflow:hidden}
+.profile-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,#00e5ff,#7b61ff,#00e5ff,transparent);background-size:200% 100%;animation:borderFlow 4s linear infinite}
+.profile-card::after{content:"";position:absolute;inset:6px;border-radius:8px;pointer-events:none;background:linear-gradient(#00b8d4,#00b8d4) left top/18px 2px,linear-gradient(#00b8d4,#00b8d4) left top/2px 18px,linear-gradient(#00b8d4,#00b8d4) right top/18px 2px,linear-gradient(#00b8d4,#00b8d4) right top/2px 18px,linear-gradient(#00b8d4,#00b8d4) left bottom/18px 2px,linear-gradient(#00b8d4,#00b8d4) left bottom/2px 18px,linear-gradient(#00b8d4,#00b8d4) right bottom/18px 2px,linear-gradient(#00b8d4,#00b8d4) right bottom/2px 18px;background-repeat:no-repeat;opacity:.65}
+.avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:20px;border:3px solid #111;box-shadow:0 0 0 3px rgba(0,229,255,.45),0 0 20px rgba(0,229,255,.35)}
+h1{margin:0;color:#111;font-size:28px;letter-spacing:1px}
+p{color:#444;line-height:1.8;margin-top:18px;font-size:16px}
+.strike-through{text-decoration:line-through}
+.contact-section h2,.planet-section h2,.tutorial-section h2,.info-section h2{margin:0 0 12px;color:#111;font-size:19px;font-weight:bold;display:inline-block;padding-bottom:4px;border-bottom:2.5px solid #111;text-shadow:0 0 10px rgba(0,229,255,.2)}
+.contact-section{margin-top:30px;padding-top:24px;border-top:1px solid rgba(0,0,0,.12)}
+.contact-section p{color:#444;font-size:15px;line-height:2;margin:0}
+.planet-section,.tutorial-section,.info-section{margin:30px auto 10px;padding:20px 15px 5px;border-top:1px solid rgba(0,0,0,.12)}
+.planet-section p,.tutorial-section p,.info-section p{color:#444;font-size:15px;line-height:1.9;margin:8px 0 15px;text-align:center}
+.planet-link,.runoob-link,.chat-btn{display:inline-block;padding:10px 22px;color:#111;font-size:14px;font-weight:bold;text-decoration:none;background-color:#fff;border:1px solid #111;border-radius:6px;transition:transform .2s,box-shadow .2s,border-color .2s,background-color .2s}
+.planet-link:hover,.runoob-link:hover,.chat-btn:hover{background-color:#f0ffff;border-color:#00b8d4;transform:translateY(-2px);box-shadow:0 0 16px rgba(0,229,255,.45)}
+.chat-btn{display:block;margin:25px auto 10px;padding:14px 32px;max-width:220px;font-size:16px;border-radius:8px}
+.construction-toast{position:fixed;right:20px;bottom:20px;background-color:#fff;border:1px solid #00b8d4;padding:10px 14px;border-radius:8px;font-size:13px;color:#111;box-shadow:0 0 18px rgba(0,229,255,.35);z-index:999}
+@media (max-width:768px){.welcome-overlay .welcome-title{font-size:22px;margin-bottom:24px}.welcome-btn{font-size:15px;padding:10px 30px}.profile-card{max-width:95%;padding:24px 14px;margin:30px auto}.avatar{width:96px;height:96px}h1{font-size:22px}p{font-size:14px;line-height:1.7}.contact-section{margin-top:22px;padding-top:18px}.contact-section h2,.planet-section h2,.tutorial-section h2,.info-section h2{font-size:17px}.contact-section p,.planet-section p,.tutorial-section p,.info-section p{font-size:14px;line-height:1.8}.planet-link,.runoob-link{font-size:13px;padding:8px 18px}.chat-btn{font-size:14px;padding:12px 24px}.construction-toast{right:12px;bottom:12px;font-size:12px;padding:8px 10px;max-width:calc(100% - 24px)}}
+@media (max-width:480px){.welcome-overlay .welcome-title{font-size:19px}.profile-card{padding:20px 10px;margin:20px auto}h1{font-size:20px}p{font-size:13px}.contact-section h2,.planet-section h2,.tutorial-section h2,.info-section h2{font-size:16px}.contact-section p,.planet-section p,.tutorial-section p,.info-section p{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.welcome-overlay,.welcome-overlay::before,.welcome-overlay::after,.welcome-overlay .welcome-title,.welcome-btn,.profile-card::before{animation:none!important;opacity:1;transition:none}.profile-card,.profile-card .avatar,.profile-card h1,.profile-card>p,.contact-section,.planet-section,.tutorial-section,.info-section,.chat-btn,.construction-toast{opacity:1;animation:none!important}}
 </style>
 </head>
-
 <body>
-
+<canvas id="bg"></canvas>
 <div class="welcome-overlay" id="welcomeOverlay">
-    <div class="welcome-title">欢迎来到极夜官方网站！</div>
-    <button class="welcome-btn" onclick="enterSite()">点我进入</button>
+  <div class="welcome-title">欢迎来到极夜官方网站！</div>
+  <button class="welcome-btn" onclick="enterSite()">点我进入</button>
 </div>
-
 <div class="profile-card">
-    <img src="123.jpg" alt="头像" class="avatar">
-    <h1>极夜STD 零玖玖</h1>
-    <p>
-        是的没错，你来到了极夜的网站，<br>
-        这里有我详细的信息以及一些功能。<br><br>
-        我活跃于互联网，24年加入星球阁，<br>
-        目前仅在bilibili和抖音有号,<br>
-        我的星设是mars-2，撞设很正常不必过度追究。<br>
-    </p>
-
-    <div class="contact-section">
-        <h2>有事想联系我？</h2>
-        <p>
-            建议使用QQ与我联系，实在不行抖音也可以<br>
-            QQ号：3860957951<br>
-            抖音号：JY099_32767<br>
-        </p>
-    </div>
-
-    <div class="planet-section">
-        <h2>想加入/了解星球阁？</h2>
-        <p>点击下方按钮进入srpn（星球阁）官网↓</p>
-        <a href="https://srpn.top" target="_blank" class="planet-link">srpn.top</a>
-    </div>
-
-    <div class="tutorial-section">
-        <h2>你也想像网页一样开发网站？</h2>
-        <p>
-            首先你需要学习HTML，接着可以用AI辅助。<br>
-            点击下方按钮学习↓
-        </p>
-        <a href="https://www.runoob.com/html/html-intro.html" target="_blank" class="runoob-link">runoob.com</a>
-    </div>
-
-    <div class="info-section">
-        <h2>极夜STD 零玖玖的更多信息：</h2>
-        <p>
-            姓名：夏xx 10月2日生日。<br>
-            本人社交情况良好，放心加我，<br>
-            不会单删，但若长时间进行骚扰我将屏蔽；<br>
-            严重的拉黑并视为敌对目标。<br>
-            抖音数据：<br>
-            点赞量：2.5万 粉丝量：1280<br><br>
-            数据及网页更新时间：12/21<br>
-            
-        </p>
-    </div>
-
-    <a href="happychat.html" class="chat-btn" target="_blank">聊天室(废弃)</a>
+  <img src="123.jpg" alt="头像" class="avatar">
+  <h1>极夜STD 零玖玖</h1>
+  <p>是的没错，你来到了极夜的网站，<br>这里有我详细的信息以及一些功能。<br><br>我活跃于互联网，24年加入星球阁，<br>目前仅在bilibili和抖音有号,<br>我的星设是mars-2，撞设很正常不必过度追究。<br></p>
+  <div class="contact-section">
+    <h2>有事想联系我？</h2>
+    <p>建议使用QQ与我联系，实在不行抖音也可以<br>QQ号：3860957951<br>抖音号：JY099_32767<br></p>
+  </div>
+  <div class="planet-section">
+    <h2>想加入/了解星球阁？</h2>
+    <p>点击下方按钮进入srpn（星球阁）官网↓</p>
+    <a href="https://srpn.top" target="_blank" class="planet-link">srpn.top</a>
+  </div>
+  <div class="tutorial-section">
+    <h2>你也想像网页一样开发网站？</h2>
+    <p>首先你需要学习HTML，接着可以用AI辅助。<br>点击下方按钮学习↓</p>
+    <a href="https://www.runoob.com/html/html-intro.html" target="_blank" class="runoob-link">runoob.com</a>
+  </div>
+  <div class="info-section">
+    <h2>极夜STD 零玖玖的更多信息：</h2>
+    <p>姓名：夏xx 10月2日生日。<br>本人社交情况良好，放心加我，<br>不会单删，但若长时间进行骚扰我将屏蔽；<br>严重的拉黑并视为敌对目标。<br>抖音数据：<br>点赞量：2.5万 粉丝量：1280<br><br>数据及网页更新时间：12/21</p>
+  </div>
+  <a href="happychat.html" class="chat-btn" target="_blank">聊天室(废弃)</a>
 </div>
-
-<div class="construction-toast">
-    网站建设中，聊天室功能即将上线
-</div>
-
+<div class="construction-toast">网站建设中，聊天室功能即将上线</div>
 <script>
-function enterSite() {
-    var overlay = document.getElementById('welcomeOverlay');
-    overlay.classList.add('hide');
-    document.body.classList.add('entered');
-    setTimeout(function () {
-        overlay.style.display = 'none';
-    }, 250);
+function enterSite(){var o=document.getElementById('welcomeOverlay');o.classList.add('hide');document.body.classList.add('entered');setTimeout(function(){o.style.display='none'},250)}
+const cv=document.getElementById('bg'),ctx=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,stars=[],rings=[],sparks=[],mx=-999,my=-999;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:Math.min(85,Math.floor(W/15))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.4+.7}))}
+addEventListener('resize',resize);resize();
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+addEventListener('pointerdown',e=>{if(rm)return;rings.push({x:e.clientX,y:e.clientY,r:4,a:1});for(let i=0;i<22;i++){let a=Math.random()*6.283,s=Math.random()*4.5+1.5;sparks.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*s,vy:Math.sin(a)*s,a:1,r:Math.random()*2+1})}});
+function loop(t){
+  ctx.clearRect(0,0,W,H);
+  let off=rm?0:(t/50)%40;ctx.strokeStyle='rgba(0,229,255,.055)';ctx.lineWidth=1;ctx.beginPath();
+  for(let x=-40+off;x<W;x+=40){ctx.moveTo(x,0);ctx.lineTo(x,H)}
+  for(let y=-40+off;y<H;y+=40){ctx.moveTo(0,y);ctx.lineTo(W,y)}
+  ctx.stroke();
+  for(let i=0;i<stars.length;i++){let s=stars[i];if(!rm){s.x=(s.x+s.vx+W)%W;s.y=(s.y+s.vy+H)%H}
+    ctx.fillStyle='rgba(0,229,255,.65)';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();
+    for(let j=i+1;j<stars.length;j++){let b=stars[j],dx=s.x-b.x,dy=s.y-b.y,d=dx*dx+dy*dy;if(d<15000){ctx.strokeStyle=`rgba(0,229,255,${(1-d/15000)*.18})`;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+    let mdx=s.x-mx,mdy=s.y-my,md=mdx*mdx+mdy*mdy;if(md<25600){ctx.strokeStyle=`rgba(123,97,255,${(1-md/25600)*.4})`;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(mx,my);ctx.stroke()}}
+  rings=rings.filter(r=>r.a>.02);for(let r of rings){r.r+=3.2;r.a*=.93;ctx.strokeStyle=`rgba(0,229,255,${r.a})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,6.283);ctx.stroke();ctx.strokeStyle=`rgba(123,97,255,${r.a*.6})`;ctx.beginPath();ctx.arc(r.x,r.y,r.r*.65,0,6.283);ctx.stroke()}
+  sparks=sparks.filter(p=>p.a>.03);for(let p of sparks){p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96;p.a*=.94;ctx.fillStyle=`rgba(0,229,255,${p.a})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}
+  if(!rm)requestAnimationFrame(loop);
 }
+requestAnimationFrame(loop);
 </script>
-
 </body>
 </html>
