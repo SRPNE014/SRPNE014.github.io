@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音乐播放器 - 极夜官方网站</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#000;margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#bgFx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.player-win{display:flex;width:100%;max-width:780px;background:#fff;border:1px solid rgba(0,229,255,.65);border-radius:14px;box-shadow:0 0 35px rgba(0,229,255,.22),0 10px 40px rgba(0,0,0,.45);overflow:hidden;position:relative;z-index:1;animation:fadeIn .5s ease both}
+.side{width:180px;flex-shrink:0;border-right:1.5px solid rgba(0,0,0,.16);background:#fafdff}
+.side-h{padding:18px 18px 14px;font-size:20px;font-weight:bold;color:#111;border-bottom:2px solid #111;letter-spacing:2px}
+#songList{padding:8px}
+.song-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:11px 10px;border-radius:6px;font-size:13px;line-height:1.45;color:#444;cursor:pointer;transition:background .2s}
+.song-item:hover{background:rgba(0,229,255,.1)}
+.song-item.active{background:rgba(0,229,255,.18);color:#111;font-weight:bold}
+.song-item .ck{color:#00b8d4;font-weight:bold;flex-shrink:0}
+.main{flex:1;min-width:0;padding:26px 30px 30px;position:relative}
+.close-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border:1.5px solid #111;border-radius:6px;background:#fff;color:#111;font-size:24px;line-height:1;cursor:pointer;padding:0;transition:box-shadow .2s}
+.close-x:hover{box-shadow:0 0 12px rgba(0,229,255,.55);background:#f0ffff}
+.song-name{margin:4px 48px 6px 0;font-size:23px;font-weight:bold;color:#111;line-height:1.4}
+.song-sub{font-size:12px;color:#777;margin-bottom:24px}
+.prog-row{display:flex;align-items:center;gap:10px}
+.prog-row input{flex:1;min-width:40px;accent-color:#00b8d4;cursor:pointer}
+.t{font-size:12px;color:#444;min-width:32px;text-align:center}
+.vol-row{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:#111;font-weight:bold}
+.vol-row input{flex:1;max-width:200px;accent-color:#00b8d4;cursor:pointer}
+.ctrl-row{display:flex;justify-content:space-around;align-items:center;margin-top:26px;padding:0 20px}
+.c-btn{width:56px;height:56px;border:1.5px solid #111;border-radius:50%;background:#fff;display:flex;justify-content:center;align-items:center;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.c-btn:hover{transform:translateY(-2px);box-shadow:0 0 16px rgba(0,229,255,.5);border-color:#00b8d4}
+.tip{margin-top:18px;text-align:center;font-size:11px;color:#888;line-height:1.6}
+@media (max-width:600px){body{padding:12px;align-items:flex-start}.player-win{margin-top:20px}.side{width:112px}.side-h{font-size:17px;padding:14px 12px 10px}.song-item{font-size:12px;padding:9px 7px}.main{padding:18px 14px 22px}.song-name{font-size:17px;margin-right:40px}.close-x{width:32px;height:32px;font-size:21px}.c-btn{width:48px;height:48px}.ctrl-row{padding:0;margin-top:22px}.song-sub{margin-bottom:18px}}
+@media (prefers-reduced-motion:reduce){.player-win{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="bgFx"></canvas>
+<div class="player-win">
+  <aside class="side">
+    <div class="side-h">选歌</div>
+    <div id="songList"></div>
+  </aside>
+  <section class="main">
+    <button type="button" class="close-x" id="closeBtn" title="关闭" aria-label="关闭">×</button>
+    <div class="song-name" id="songName">Seasons (Remix)</div>
+    <div class="song-sub">Futuristik &amp; Whogaux Remix · Music by NCS</div>
+    <div class="prog-row">
+      <span class="t" id="musicNow">0:00</span>
+      <input type="range" id="musicBar" min="0" max="100" value="0" step="0.1" aria-label="播放进度">
+      <span class="t" id="musicDur">0:00</span>
+    </div>
+    <div class="vol-row">
+      <input type="range" id="musicVol" min="0" max="1" step="0.01" value="0.8" aria-label="音量">
+      <span id="volText">80%</span><span>音量</span>
+    </div>
+    <div class="ctrl-row">
+      <button type="button" class="c-btn" id="prevBtn" title="上一首" aria-label="上一首"><svg width="22" height="22" viewBox="0 0 24 24" fill="#111"><path d="M6 5h2.5v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" class="c-btn" id="musicPlay" title="播放/暂停" aria-label="播放或暂停"><svg width="22" height="22" viewBox="0 0 24 24" fill="#111"><path id="playIcon" d="M7 4.5v15l12-7.5z"/></svg></button>
+      <button type="button" class="c-btn" id="nextBtn" title="下一首" aria-label="下一首"><svg width="22" height="22" viewBox="0 0 24 24" fill="#111"><path d="M15.5 5H18v14h-2.5zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="tip" id="playTip">Music: Rival &amp; CADMIUM – Seasons (<a href="https://ncs.io/seasonsremix" target="_blank" style="color:#00b8d4">@NCS</a>)<br>把 seasons.mp3 放到本页同目录即可自动播放完整版</div>
+  </section>
+</div>
+<script>
+(function(){
+  var songs=[{name:'Seasons (Futuristik & Whogaux Remix)',src:'seasons.mp3'}];
+  var PREVIEW='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/cf/c7/93cfc7ec-776e-e507-749d-bb66ef8c7419/mzaf_16384072086764765843.plus.aac.p.m4a';
+  var cur=0,isPreview=false,au=new Audio(),playBtn=document.getElementById('musicPlay'),playIcon=document.getElementById('playIcon');
+  var bar=document.getElementById('musicBar'),vol=document.getElementById('musicVol'),nowEl=document.getElementById('musicNow'),durEl=document.getElementById('musicDur'),volText=document.getElementById('volText'),tip=document.getElementById('playTip');
+  var ICON_PLAY='M7 4.5v15l12-7.5z',ICON_PAUSE='M6 5h4v14H6zM14 5h4v14h-4z';
+  au.preload='auto';au.volume=.8;
+  function fmt(sec){sec=Math.floor(sec||0);return Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)}
+  function renderList(){var box=document.getElementById('songList');box.innerHTML='';songs.forEach(function(s,i){var d=document.createElement('div');d.className='song-item'+(i===cur?' active':'');var n=document.createElement('span');n.textContent=s.name;var c=document.createElement('span');c.className='ck';c.textContent=i===cur?'✓':'';d.appendChild(n);d.appendChild(c);d.onclick=function(){loadSong(i,true)};box.appendChild(d)})}
+  function loadSong(i,auto){
+    cur=(i+songs.length)%songs.length;isPreview=false;var s=songs[cur];
+    document.getElementById('songName').textContent=s.name;renderList();
+    au.src=s.src;bar.value=0;bar.max=100;nowEl.textContent='0:00';durEl.textContent='0:00';au.load();
+    tip.innerHTML='Music by NCS · <a href="https://ncs.io/seasonsremix" target="_blank" style="color:#00b8d4">@NCS</a><br>把 seasons.mp3 放到本页同目录即可自动播放完整版';
+    if(auto)au.play().catch(function(){});
+  }
+  playBtn.addEventListener('click',function(){if(au.paused)au.play().catch(function(){});else au.pause()});
+  au.addEventListener('play',function(){playIcon.setAttribute('d',ICON_PAUSE)});
+  au.addEventListener('pause',function(){playIcon.setAttribute('d',ICON_PLAY)});
+  au.addEventListener('loadedmetadata',function(){bar.max=au.duration||100;durEl.textContent=fmt(au.duration)});
+  au.addEventListener('timeupdate',function(){if(!bar.matches(':active'))bar.value=au.currentTime;nowEl.textContent=fmt(au.currentTime)});
+  au.addEventListener('ended',function(){loadSong(cur+1,true)});
+  au.addEventListener('error',function(){if(!isPreview){isPreview=true;au.src=PREVIEW;au.load();document.getElementById('songName').textContent=songs[cur].name+'（30秒试听）';tip.textContent='未检测到同目录的 seasons.mp3，当前为 30 秒在线试听'}});
+  bar.addEventListener('input',function(){if(au.duration){au.currentTime=+bar.value;nowEl.textContent=fmt(au.currentTime)}});
+  vol.addEventListener('input',function(){au.volume=+vol.value;volText.textContent=Math.round(au.volume*100)+'%'});
+  document.getElementById('prevBtn').onclick=function(){loadSong(cur-1,true)};
+  document.getElementById('nextBtn').onclick=function(){loadSong(cur+1,true)};
+  document.getElementById('closeBtn').onclick=function(){window.close();setTimeout(function(){location.href='index.html'},120)};
+  loadSong(0,false);
+  try{
+    var bg=document.getElementById('bgFx'),bc=bg.getContext('2d');
+    var W,H,stars=[],mx=innerWidth/2,my=innerHeight/2,last=0,drawn=false,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var geos=[{px:.12,py:.2,r:115,n:6,c:'0,229,255'},{px:.88,py:.2,r:130,n:3,c:'123,97,255'},{px:.12,py:.82,r:125,n:4,c:'123,97,255'},{px:.88,py:.82,r:110,n:6,c:'0,229,255'}];
+    function resize(){W=bg.width=innerWidth;H=bg.height=innerHeight;drawn=false;stars=Array.from({length:80},function(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()*1.6+.8}})}
+    addEventListener('resize',resize);resize();
+    addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY});
+    function poly(c,x,y,r,n,rot){c.beginPath();for(var i=0;i<=n;i++){var a=rot+i*6.283/n;if(i)c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);else c.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}}
+    function loop(t){
+      requestAnimationFrame(loop);
+      if(document.hidden||t-last<33||(rm&&drawn))return;last=t;drawn=true;
+      bc.clearRect(0,0,W,H);
+      var off=rm?0:(t/55)%44;bc.strokeStyle='rgba(0,229,255,.1)';bc.lineWidth=1;bc.beginPath();
+      for(var x=-44+off;x<W;x+=44){bc.moveTo(x,0);bc.lineTo(x,H)}
+      for(var y=-44+off;y<H;y+=44){bc.moveTo(0,y);bc.lineTo(W,y)}
+      bc.stroke();
+      geos.forEach(function(g,idx){
+        var rot=(rm?0:t*.00045)*(idx%2?1:-1)+idx;
+        var gx=g.px*W+(mx-W/2)*.02,gy=g.py*H+(my-H/2)*.02,r=g.r*(W<600?.68:1);
+        bc.strokeStyle='rgba('+g.c+',.72)';bc.lineWidth=2;
+        poly(bc,gx,gy,r,g.n,rot);bc.stroke();poly(bc,gx,gy,r*.62,g.n,-rot*1.4);bc.stroke();
+      });
+      bc.fillStyle='rgba(0,229,255,.75)';for(var s of stars){if(!rm){s.x=(s.x+s.vx+W)%W;s.y=(s.y+s.vy+H)%H}bc.beginPath();bc.arc(s.x,s.y,s.r,0,6.283);bc.fill()}
+    }
+    requestAnimationFrame(loop);
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
