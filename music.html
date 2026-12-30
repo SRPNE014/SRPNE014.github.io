@@ -90,7 +90,7 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#000;mar
     document.getElementById('songName').textContent=songs[cur].name;renderList();
     tip.textContent='正在准备完整版音频…';
     var ctrl=new AbortController();abortCtrl=ctrl;
-    var timer=setTimeout(function(){ctrl.abort()},20000);
+    var timer=setTimeout(function(){ctrl.abort()},15000);
     fetch(songs[cur].src,{signal:ctrl.signal}).then(function(r){
       if(!r.ok)throw new Error(r.status);
       var total=+r.headers.get('Content-Length')||0,got=0,reader=r.body.getReader(),chunks=[];
