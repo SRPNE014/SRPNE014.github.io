@@ -44,19 +44,9 @@ p{color:#444;line-height:1.8;margin-top:18px;font-size:16px}
 .planet-link,.runoob-link,.chat-btn{display:inline-block;padding:10px 22px;color:#111;font-size:14px;font-weight:bold;text-decoration:none;background-color:#fff;border:1px solid #111;border-radius:6px;transition:transform .2s,box-shadow .2s,border-color .2s,background-color .2s}
 .planet-link:hover,.runoob-link:hover,.chat-btn:hover{background-color:#f0ffff;border-color:#00b8d4;transform:translateY(-2px);box-shadow:0 0 16px rgba(0,229,255,.45)}
 .action-row{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin:25px auto 10px}
-.chat-btn{display:block;margin:0;padding:14px 22px;font-size:16px;border-radius:8px;flex-shrink:0}
-.music-player{width:330px;max-width:100%;padding:10px 14px;border:1px solid #111;border-radius:8px;background:#fff;text-align:left;box-shadow:0 0 12px rgba(0,229,255,.2)}
-.music-title{font-size:13px;font-weight:bold;color:#111;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-title a{font-size:11px;color:#00b8d4;text-decoration:none;font-weight:normal}
-.music-main{display:flex;align-items:center;gap:7px}
-.music-play{width:30px;height:30px;border:1px solid #111;border-radius:50%;background:#fff;color:#111;cursor:pointer;font-size:11px;flex-shrink:0;padding:0}
-.music-play:hover{box-shadow:0 0 10px rgba(0,229,255,.5)}
-.music-bar{flex:1;min-width:50px;accent-color:#00b8d4;cursor:pointer}
-.music-time{font-size:11px;color:#444;min-width:28px;text-align:center}
-.music-vol{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11px;color:#444}
-.music-vol input{flex:1;accent-color:#00b8d4;cursor:pointer}
+.chat-btn{display:block;margin:0;padding:14px 26px;font-size:16px;border-radius:8px;flex-shrink:0}
 .construction-toast{position:fixed;right:20px;bottom:20px;background-color:#fff;border:1px solid #00b8d4;padding:10px 14px;border-radius:8px;font-size:13px;color:#111;box-shadow:0 0 18px rgba(0,229,255,.35);z-index:999}
-@media (max-width:768px){.welcome-overlay .welcome-title{font-size:22px;margin-bottom:24px}.welcome-btn{font-size:15px;padding:10px 30px}.profile-card{max-width:95%;padding:24px 14px;margin:30px auto}.avatar{width:96px;height:96px}h1{font-size:22px}p{font-size:14px;line-height:1.7}.contact-section{margin-top:22px;padding-top:18px}.contact-section h2,.planet-section h2,.tutorial-section h2,.info-section h2{font-size:17px}.contact-section p,.planet-section p,.tutorial-section p,.info-section p{font-size:14px;line-height:1.8}.planet-link,.runoob-link{font-size:13px;padding:8px 18px}.chat-btn{font-size:14px;padding:12px 18px}.music-player{width:270px}.construction-toast{right:12px;bottom:12px;font-size:12px;padding:8px 10px;max-width:calc(100% - 24px)}}
+@media (max-width:768px){.welcome-overlay .welcome-title{font-size:22px;margin-bottom:24px}.welcome-btn{font-size:15px;padding:10px 30px}.profile-card{max-width:95%;padding:24px 14px;margin:30px auto}.avatar{width:96px;height:96px}h1{font-size:22px}p{font-size:14px;line-height:1.7}.contact-section{margin-top:22px;padding-top:18px}.contact-section h2,.planet-section h2,.tutorial-section h2,.info-section h2{font-size:17px}.contact-section p,.planet-section p,.tutorial-section p,.info-section p{font-size:14px;line-height:1.8}.planet-link,.runoob-link{font-size:13px;padding:8px 18px}.chat-btn{font-size:14px;padding:12px 20px}.construction-toast{right:12px;bottom:12px;font-size:12px;padding:8px 10px;max-width:calc(100% - 24px)}}
 @media (max-width:480px){.welcome-overlay .welcome-title{font-size:19px}.profile-card{padding:20px 10px;margin:20px auto}h1{font-size:20px}p{font-size:13px}.contact-section h2,.planet-section h2,.tutorial-section h2,.info-section h2{font-size:16px}.contact-section p,.planet-section p,.tutorial-section p,.info-section p{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.welcome-overlay,.welcome-overlay::before,.welcome-btn,.profile-card::before{animation:none!important;transition:none}.profile-card,.profile-card .avatar,.profile-card h1,.profile-card>p,.contact-section,.planet-section,.tutorial-section,.info-section,.action-row,.construction-toast{opacity:1;animation:none!important}}
 </style>
@@ -91,18 +81,7 @@ p{color:#444;line-height:1.8;margin-top:18px;font-size:16px}
   </div>
   <div class="action-row">
     <a href="happychat.html" class="chat-btn" target="_blank">聊天室(废弃)</a>
-    <div class="music-player">
-      <div class="music-title" id="musicTitle">♪ Seasons (Futuristik &amp; Whogaux Remix) <a href="https://ncs.io/seasonsremix" target="_blank">@NCS</a></div>
-      <div class="music-main">
-        <button type="button" class="music-play" id="musicPlay" aria-label="播放">▶</button>
-        <span class="music-time" id="musicNow">0:00</span>
-        <input type="range" class="music-bar" id="musicBar" min="0" max="100" value="0" step="0.1" aria-label="播放进度">
-        <span class="music-time" id="musicDur">0:00</span>
-      </div>
-      <div class="music-vol">
-        <span>音量</span><input type="range" id="musicVol" min="0" max="1" step="0.01" value="0.8" aria-label="音量"><span id="volText">80%</span>
-      </div>
-    </div>
+    <a href="music.html" class="chat-btn" target="_blank">音乐播放器</a>
   </div>
 </div>
 <div class="construction-toast">网站建设中，聊天室功能即将上线</div>
@@ -111,19 +90,6 @@ p{color:#444;line-height:1.8;margin-top:18px;font-size:16px}
   var ov=document.getElementById('welcomeOverlay'),done=false;
   window.enterSite=function(){if(done)return;done=true;document.body.classList.add('entered');if(ov){ov.classList.add('hide');setTimeout(function(){ov.style.display='none'},400)}};
   var btn=document.getElementById('enterBtn');if(btn)btn.addEventListener('click',window.enterSite);
-  var au=new Audio(),PREVIEW='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/cf/c7/93cfc7ec-776e-e507-749d-bb66ef8c7419/mzaf_16384072086764765843.plus.aac.p.m4a',isPreview=false;
-  au.src='seasons.mp3';au.preload='auto';au.volume=.8;
-  var playBtn=document.getElementById('musicPlay'),bar=document.getElementById('musicBar'),vol=document.getElementById('musicVol'),nowEl=document.getElementById('musicNow'),durEl=document.getElementById('musicDur'),volText=document.getElementById('volText'),mTitle=document.getElementById('musicTitle');
-  function fmt(sec){sec=Math.floor(sec||0);return Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)}
-  playBtn.addEventListener('click',function(){if(au.paused)au.play().catch(function(){});else au.pause()});
-  au.addEventListener('play',function(){playBtn.textContent='❚❚'});
-  au.addEventListener('pause',function(){playBtn.textContent='▶'});
-  au.addEventListener('loadedmetadata',function(){bar.max=au.duration||100;durEl.textContent=fmt(au.duration)});
-  au.addEventListener('timeupdate',function(){if(!bar.matches(':active'))bar.value=au.currentTime;nowEl.textContent=fmt(au.currentTime)});
-  au.addEventListener('ended',function(){playBtn.textContent='▶';bar.value=0});
-  au.addEventListener('error',function(){if(!isPreview){isPreview=true;au.src=PREVIEW;au.load();mTitle.textContent='♪ Seasons（30秒试听版）'}});
-  bar.addEventListener('input',function(){if(au.duration){au.currentTime=+bar.value;nowEl.textContent=fmt(au.currentTime)}});
-  vol.addEventListener('input',function(){au.volume=+vol.value;volText.textContent=Math.round(au.volume*100)+'%'});
   try{
     var bg=document.getElementById('bgFx'),bc=bg.getContext('2d');
     var W,H,stars=[],mx=innerWidth/2,my=innerHeight/2,last=0,drawn=false,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
