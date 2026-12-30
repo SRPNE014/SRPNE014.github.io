@@ -18,7 +18,7 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#000;mar
 .welcome-overlay .welcome-title{position:relative;z-index:2;color:#fff;font-size:26px;font-weight:bold;letter-spacing:3px;margin:0 0 30px;line-height:1.5;text-shadow:0 0 14px rgba(0,229,255,.95),0 0 36px rgba(0,229,255,.5);animation:fadeIn .6s ease .15s both}
 .welcome-btn{position:relative;z-index:2;display:inline-block;padding:12px 36px;color:#111;font-size:16px;font-weight:bold;background:#fff;border:1px solid #fff;border-radius:6px;cursor:pointer;letter-spacing:2px;transition:transform .2s,box-shadow .2s;animation:fadeIn .6s ease .35s both,glowPulse 2.6s ease-in-out infinite}
 .welcome-btn:hover{background:#eaffff;transform:translateY(-2px);box-shadow:0 0 28px rgba(0,229,255,.9)}
-.profile-card,.profile-card .avatar,.profile-card h1,.profile-card>p,.contact-section,.planet-section,.tutorial-section,.info-section,.chat-btn,.construction-toast{opacity:0}
+.profile-card,.profile-card .avatar,.profile-card h1,.profile-card>p,.contact-section,.planet-section,.tutorial-section,.info-section,.action-row,.construction-toast{opacity:0}
 body.entered .profile-card{animation:fadeIn .7s ease both}
 body.entered .profile-card .avatar{animation:fadeIn .6s ease .1s both}
 body.entered .profile-card h1{animation:fadeIn .6s ease .2s both}
@@ -27,7 +27,7 @@ body.entered .contact-section{animation:fadeIn .6s ease .45s both}
 body.entered .planet-section{animation:fadeIn .6s ease .6s both}
 body.entered .tutorial-section{animation:fadeIn .6s ease .75s both}
 body.entered .info-section{animation:fadeIn .6s ease .9s both}
-body.entered .chat-btn{animation:fadeIn .6s ease 1.05s both}
+body.entered .action-row{animation:fadeIn .6s ease 1.05s both}
 body.entered .construction-toast{animation:fadeIn .6s ease 1.2s both}
 .profile-card{background-color:#fff;border:1px solid rgba(0,229,255,.65);border-radius:12px;box-shadow:0 0 35px rgba(0,229,255,.22),0 10px 40px rgba(0,0,0,.45);max-width:920px;width:90%;text-align:center;padding:40px 30px;margin:50px auto 40px;position:relative;z-index:1;overflow:hidden}
 .profile-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,#00e5ff,#7b61ff,#00e5ff,transparent);background-size:200% 100%;animation:borderFlow 4s linear infinite}
@@ -43,11 +43,22 @@ p{color:#444;line-height:1.8;margin-top:18px;font-size:16px}
 .planet-section p,.tutorial-section p,.info-section p{color:#444;font-size:15px;line-height:1.9;margin:8px 0 15px;text-align:center}
 .planet-link,.runoob-link,.chat-btn{display:inline-block;padding:10px 22px;color:#111;font-size:14px;font-weight:bold;text-decoration:none;background-color:#fff;border:1px solid #111;border-radius:6px;transition:transform .2s,box-shadow .2s,border-color .2s,background-color .2s}
 .planet-link:hover,.runoob-link:hover,.chat-btn:hover{background-color:#f0ffff;border-color:#00b8d4;transform:translateY(-2px);box-shadow:0 0 16px rgba(0,229,255,.45)}
-.chat-btn{display:block;margin:25px auto 10px;padding:14px 32px;max-width:220px;font-size:16px;border-radius:8px}
+.action-row{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin:25px auto 10px}
+.chat-btn{display:block;margin:0;padding:14px 22px;font-size:16px;border-radius:8px;flex-shrink:0}
+.music-player{width:330px;max-width:100%;padding:10px 14px;border:1px solid #111;border-radius:8px;background:#fff;text-align:left;box-shadow:0 0 12px rgba(0,229,255,.2)}
+.music-title{font-size:13px;font-weight:bold;color:#111;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-title a{font-size:11px;color:#00b8d4;text-decoration:none;font-weight:normal}
+.music-main{display:flex;align-items:center;gap:7px}
+.music-play{width:30px;height:30px;border:1px solid #111;border-radius:50%;background:#fff;color:#111;cursor:pointer;font-size:11px;flex-shrink:0;padding:0}
+.music-play:hover{box-shadow:0 0 10px rgba(0,229,255,.5)}
+.music-bar{flex:1;min-width:50px;accent-color:#00b8d4;cursor:pointer}
+.music-time{font-size:11px;color:#444;min-width:28px;text-align:center}
+.music-vol{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11px;color:#444}
+.music-vol input{flex:1;accent-color:#00b8d4;cursor:pointer}
 .construction-toast{position:fixed;right:20px;bottom:20px;background-color:#fff;border:1px solid #00b8d4;padding:10px 14px;border-radius:8px;font-size:13px;color:#111;box-shadow:0 0 18px rgba(0,229,255,.35);z-index:999}
-@media (max-width:768px){.welcome-overlay .welcome-title{font-size:22px;margin-bottom:24px}.welcome-btn{font-size:15px;padding:10px 30px}.profile-card{max-width:95%;padding:24px 14px;margin:30px auto}.avatar{width:96px;height:96px}h1{font-size:22px}p{font-size:14px;line-height:1.7}.contact-section{margin-top:22px;padding-top:18px}.contact-section h2,.planet-section h2,.tutorial-section h2,.info-section h2{font-size:17px}.contact-section p,.planet-section p,.tutorial-section p,.info-section p{font-size:14px;line-height:1.8}.planet-link,.runoob-link{font-size:13px;padding:8px 18px}.chat-btn{font-size:14px;padding:12px 24px}.construction-toast{right:12px;bottom:12px;font-size:12px;padding:8px 10px;max-width:calc(100% - 24px)}}
+@media (max-width:768px){.welcome-overlay .welcome-title{font-size:22px;margin-bottom:24px}.welcome-btn{font-size:15px;padding:10px 30px}.profile-card{max-width:95%;padding:24px 14px;margin:30px auto}.avatar{width:96px;height:96px}h1{font-size:22px}p{font-size:14px;line-height:1.7}.contact-section{margin-top:22px;padding-top:18px}.contact-section h2,.planet-section h2,.tutorial-section h2,.info-section h2{font-size:17px}.contact-section p,.planet-section p,.tutorial-section p,.info-section p{font-size:14px;line-height:1.8}.planet-link,.runoob-link{font-size:13px;padding:8px 18px}.chat-btn{font-size:14px;padding:12px 18px}.music-player{width:270px}.construction-toast{right:12px;bottom:12px;font-size:12px;padding:8px 10px;max-width:calc(100% - 24px)}}
 @media (max-width:480px){.welcome-overlay .welcome-title{font-size:19px}.profile-card{padding:20px 10px;margin:20px auto}h1{font-size:20px}p{font-size:13px}.contact-section h2,.planet-section h2,.tutorial-section h2,.info-section h2{font-size:16px}.contact-section p,.planet-section p,.tutorial-section p,.info-section p{font-size:13px}}
-@media (prefers-reduced-motion:reduce){.welcome-overlay,.welcome-overlay::before,.welcome-btn,.profile-card::before{animation:none!important;transition:none}.profile-card,.profile-card .avatar,.profile-card h1,.profile-card>p,.contact-section,.planet-section,.tutorial-section,.info-section,.chat-btn,.construction-toast{opacity:1;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.welcome-overlay,.welcome-overlay::before,.welcome-btn,.profile-card::before{animation:none!important;transition:none}.profile-card,.profile-card .avatar,.profile-card h1,.profile-card>p,.contact-section,.planet-section,.tutorial-section,.info-section,.action-row,.construction-toast{opacity:1;animation:none!important}}
 </style>
 </head>
 <body>
@@ -78,7 +89,21 @@ p{color:#444;line-height:1.8;margin-top:18px;font-size:16px}
     <h2>极夜STD 零玖玖的更多信息：</h2>
     <p>姓名：夏xx 10月2日生日。<br>本人社交情况良好，放心加我，<br>不会单删，但若长时间进行骚扰我将屏蔽；<br>严重的拉黑并视为敌对目标。<br>抖音数据：<br>点赞量：2.5万 粉丝量：1280<br><br>数据及网页更新时间：12/21</p>
   </div>
-  <a href="happychat.html" class="chat-btn" target="_blank">聊天室(废弃)</a>
+  <div class="action-row">
+    <a href="happychat.html" class="chat-btn" target="_blank">聊天室(废弃)</a>
+    <div class="music-player">
+      <div class="music-title" id="musicTitle">♪ Seasons (Futuristik &amp; Whogaux Remix) <a href="https://ncs.io/seasonsremix" target="_blank">@NCS</a></div>
+      <div class="music-main">
+        <button type="button" class="music-play" id="musicPlay" aria-label="播放">▶</button>
+        <span class="music-time" id="musicNow">0:00</span>
+        <input type="range" class="music-bar" id="musicBar" min="0" max="100" value="0" step="0.1" aria-label="播放进度">
+        <span class="music-time" id="musicDur">0:00</span>
+      </div>
+      <div class="music-vol">
+        <span>音量</span><input type="range" id="musicVol" min="0" max="1" step="0.01" value="0.8" aria-label="音量"><span id="volText">80%</span>
+      </div>
+    </div>
+  </div>
 </div>
 <div class="construction-toast">网站建设中，聊天室功能即将上线</div>
 <script>
@@ -86,6 +111,19 @@ p{color:#444;line-height:1.8;margin-top:18px;font-size:16px}
   var ov=document.getElementById('welcomeOverlay'),done=false;
   window.enterSite=function(){if(done)return;done=true;document.body.classList.add('entered');if(ov){ov.classList.add('hide');setTimeout(function(){ov.style.display='none'},400)}};
   var btn=document.getElementById('enterBtn');if(btn)btn.addEventListener('click',window.enterSite);
+  var au=new Audio(),PREVIEW='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/cf/c7/93cfc7ec-776e-e507-749d-bb66ef8c7419/mzaf_16384072086764765843.plus.aac.p.m4a',isPreview=false;
+  au.src='seasons.mp3';au.preload='auto';au.volume=.8;
+  var playBtn=document.getElementById('musicPlay'),bar=document.getElementById('musicBar'),vol=document.getElementById('musicVol'),nowEl=document.getElementById('musicNow'),durEl=document.getElementById('musicDur'),volText=document.getElementById('volText'),mTitle=document.getElementById('musicTitle');
+  function fmt(sec){sec=Math.floor(sec||0);return Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)}
+  playBtn.addEventListener('click',function(){if(au.paused)au.play().catch(function(){});else au.pause()});
+  au.addEventListener('play',function(){playBtn.textContent='❚❚'});
+  au.addEventListener('pause',function(){playBtn.textContent='▶'});
+  au.addEventListener('loadedmetadata',function(){bar.max=au.duration||100;durEl.textContent=fmt(au.duration)});
+  au.addEventListener('timeupdate',function(){if(!bar.matches(':active'))bar.value=au.currentTime;nowEl.textContent=fmt(au.currentTime)});
+  au.addEventListener('ended',function(){playBtn.textContent='▶';bar.value=0});
+  au.addEventListener('error',function(){if(!isPreview){isPreview=true;au.src=PREVIEW;au.load();mTitle.textContent='♪ Seasons（30秒试听版）'}});
+  bar.addEventListener('input',function(){if(au.duration){au.currentTime=+bar.value;nowEl.textContent=fmt(au.currentTime)}});
+  vol.addEventListener('input',function(){au.volume=+vol.value;volText.textContent=Math.round(au.volume*100)+'%'});
   try{
     var bg=document.getElementById('bgFx'),bc=bg.getContext('2d');
     var W,H,stars=[],mx=innerWidth/2,my=innerHeight/2,last=0,drawn=false,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
