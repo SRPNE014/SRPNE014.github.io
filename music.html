@@ -60,13 +60,13 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#000;mar
       <button type="button" class="c-btn" id="musicPlay" title="播放/暂停" aria-label="播放或暂停"><svg width="22" height="22" viewBox="0 0 24 24" fill="#111"><path id="playIcon" d="M7 4.5v15l12-7.5z"/></svg></button>
       <button type="button" class="c-btn" id="nextBtn" title="下一首" aria-label="下一首"><svg width="22" height="22" viewBox="0 0 24 24" fill="#111"><path d="M15.5 5H18v14h-2.5zM4 5v14l11-7z"/></svg></button>
     </div>
-    <div class="tip" id="playTip">Music: Rival &amp; CADMIUM – Seasons (<a href="https://ncs.io/seasonsremix" target="_blank" style="color:#00b8d4">@NCS</a>)<br>把 seasons.mp3 放到本页同目录即可自动播放完整版</div>
+    <div class="tip" id="playTip">Music: Rival &amp; CADMIUM – Seasons (<a href="https://ncs.io/seasonsremix" target="_blank" style="color:#00b8d4">@NCS</a>)</div>
   </section>
 </div>
 <script>
 (function(){
-  var songs=[{name:'Seasons (Futuristik & Whogaux Remix)',src:'seasons.mp3'}];
-  var PREVIEW='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/cf/c7/93cfc7ec-776e-e507-749d-bb66ef8c7419/mzaf_16384072086764765843.plus.aac.p.m4a';
+  var S1PRE='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/cf/c7/93cfc7ec-776e-e507-749d-bb66ef8c7419/mzaf_16384072086764765843.plus.aac.p.m4a',S2PRE='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/c2/53/b6c253ba-5808-0f53-0ba3-43993a3c0384/mzaf_10251951217834475518.plus.aac.p.m4a';
+  var songs=[{name:'Seasons (Futuristik & Whogaux Remix)',sub:'Rival & CADMIUM (feat. Harley Bird) · Music by NCS',src:'seasons.mp3',preview:S1PRE,link:'https://ncs.io/seasonsremix'},{name:'Sky High Pt.II',sub:'Elektronomia · Music by NCS',src:'sky high pt2.mp3',preview:S2PRE,link:'https://ncs.io/skyhigh2'}];
   var cur=0,mode='loading',wantPlay=false,blobUrl='',abortCtrl=null,au=new Audio(),playBtn=document.getElementById('musicPlay'),playIcon=document.getElementById('playIcon');
   var bar=document.getElementById('musicBar'),vol=document.getElementById('musicVol'),nowEl=document.getElementById('musicNow'),durEl=document.getElementById('musicDur'),volText=document.getElementById('volText'),tip=document.getElementById('playTip');
   var ICON_PLAY='M7 4.5v15l12-7.5z',ICON_PAUSE='M6 5h4v14H6zM14 5h4v14h-4z';
@@ -75,29 +75,32 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#000;mar
   function fmt(sec){sec=Math.floor(sec||0);return Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)}
   function renderList(){var box=document.getElementById('songList');box.innerHTML='';songs.forEach(function(s,i){var d=document.createElement('div');d.className='song-item'+(i===cur?' active':'');var n=document.createElement('span');n.textContent=s.name;var c=document.createElement('span');c.className='ck';c.textContent=i===cur?'✓':'';d.appendChild(n);d.appendChild(c);d.onclick=function(){loadSong(i,true)};box.appendChild(d)})}
   function usePreview(){
-    mode='preview';if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}
-    au.src=PREVIEW;au.load();icon(false);
+    if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}
+    if(!songs[cur].preview){mode='error';icon(false);tip.textContent='完整版加载失败，请刷新页面重试';return}
+    mode='preview';au.src=songs[cur].preview;au.load();icon(false);
     document.getElementById('songName').textContent=songs[cur].name+'（30秒试听）';
-    tip.textContent='完整版下载超时或失败，已自动切换为 30 秒在线试听（请检查网络后刷新重试）';
+    tip.textContent='完整版下载超时或失败，已自动切换为该曲 30 秒在线试听（可刷新重试）';
     if(wantPlay)au.play().catch(function(){icon(false)});
   }
   function loadSong(i,auto){
     cur=(i+songs.length)%songs.length;mode='loading';wantPlay=!!auto;
+    var s=songs[cur];
     if(abortCtrl)abortCtrl.abort();
     if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}
     au.pause();au.removeAttribute('src');
     bar.value=0;bar.max=100;nowEl.textContent='0:00';durEl.textContent='…';icon(auto);
-    document.getElementById('songName').textContent=songs[cur].name;renderList();
-    tip.textContent='正在准备完整版音频…';
+    document.getElementById('songName').textContent=s.name;
+    document.getElementById('songSub').textContent=s.sub;
+    renderList();tip.textContent='正在准备完整版音频…';
     var ctrl=new AbortController();abortCtrl=ctrl;
-    var timer=setTimeout(function(){ctrl.abort()},15000);
-    fetch(songs[cur].src,{signal:ctrl.signal}).then(function(r){
+    var timer=setTimeout(function(){ctrl.abort()},60000);
+    fetch(s.src,{signal:ctrl.signal}).then(function(r){
       if(!r.ok)throw new Error(r.status);
       var total=+r.headers.get('Content-Length')||0,got=0,reader=r.body.getReader(),chunks=[];
       function read(){return reader.read().then(function(res){
         if(res.done)return new Blob(chunks,{type:'audio/mpeg'});
         chunks.push(res.value);got+=res.value.length;
-        tip.textContent='正在下载完整版音频：'+(total?Math.round(got/total*100)+'%':'已下载 '+(got/1048576).toFixed(1)+' MB')+'（下载完成后即可流畅播放）';
+        tip.textContent='正在下载 '+s.src+'：'+(total?Math.round(got/total*100)+'%':'已下载 '+(got/1048576).toFixed(1)+' MB')+'（下载完成后即可流畅播放）';
         return read();
       })}
       return read();
@@ -105,7 +108,7 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#000;mar
       clearTimeout(timer);
       if(ctrl!==abortCtrl||mode!=='loading')return;
       mode='local';blobUrl=URL.createObjectURL(blob);au.src=blobUrl;au.load();
-      tip.innerHTML='完整版已加载到本地内存，拖动进度条秒响应 · Music by <a href="https://ncs.io/seasonsremix" target="_blank" style="color:#00b8d4">@NCS</a>';
+      tip.innerHTML='完整版已加载到本地内存，拖动进度条秒响应 · <a href="'+s.link+'" target="_blank" style="color:#00b8d4">@NCS</a>';
       if(wantPlay)au.play().catch(function(){icon(false)});
     }).catch(function(){clearTimeout(timer);if(ctrl===abortCtrl)usePreview()});
   }
