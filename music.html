@@ -60,13 +60,18 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#000;mar
       <button type="button" class="c-btn" id="musicPlay" title="播放/暂停" aria-label="播放或暂停"><svg width="22" height="22" viewBox="0 0 24 24" fill="#111"><path id="playIcon" d="M7 4.5v15l12-7.5z"/></svg></button>
       <button type="button" class="c-btn" id="nextBtn" title="下一首" aria-label="下一首"><svg width="22" height="22" viewBox="0 0 24 24" fill="#111"><path d="M15.5 5H18v14h-2.5zM4 5v14l11-7z"/></svg></button>
     </div>
-    <div class="tip" id="playTip">Music: Rival &amp; CADMIUM – Seasons (<a href="https://ncs.io/seasonsremix" target="_blank" style="color:#00b8d4">@NCS</a>)</div>
+    <div class="tip" id="playTip">Music by NCS</div>
   </section>
 </div>
 <script>
 (function(){
-  var S1PRE='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/cf/c7/93cfc7ec-776e-e507-749d-bb66ef8c7419/mzaf_16384072086764765843.plus.aac.p.m4a',S2PRE='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/c2/53/b6c253ba-5808-0f53-0ba3-43993a3c0384/mzaf_10251951217834475518.plus.aac.p.m4a';
-  var songs=[{name:'Seasons (Futuristik & Whogaux Remix)',sub:'Rival & CADMIUM (feat. Harley Bird) · Music by NCS',src:'seasons.mp3',preview:S1PRE,link:'https://ncs.io/seasonsremix'},{name:'Sky High Pt.II',sub:'Elektronomia · Music by NCS',src:'sky high pt2.mp3',preview:S2PRE,link:'https://ncs.io/skyhigh2'}];
+  var songs=[
+    {name:'Seasons (Futuristik & Whogaux Remix)',sub:'Rival & CADMIUM (feat. Harley Bird) · Music by NCS',src:'seasons.mp3',preview:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/cf/c7/93cfc7ec-776e-e507-749d-bb66ef8c7419/mzaf_16384072086764765843.plus.aac.p.m4a',link:'https://ncs.io/seasonsremix'},
+    {name:'Sky High Pt.II',sub:'Elektronomia · Music by NCS',src:'sky high pt2.mp3',preview:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/c2/53/b6c253ba-5808-0f53-0ba3-43993a3c0384/mzaf_10251951217834475518.plus.aac.p.m4a',link:'https://ncs.io/skyhigh2'},
+    {name:'Cradles',sub:'Sub Urban · Music by NCS',src:'cradles.mp3',preview:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/73/9a/e7739aa7-78e0-b151-7020-855263b2b637/mzaf_72505415590787732.plus.aac.p.m4a',link:'https://ncs.io/cradles'},
+    {name:'Fearless Funk',sub:'DR MØB & Chris Linton · Music by NCS',src:'fearless funk.mp3',preview:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/46/af/0b/46af0bfd-e746-4ee7-1a4b-735cf86fbd4b/mzaf_5002090146741546661.plus.aac.p.m4a',link:'https://ncs.io/fearlessfunk'},
+    {name:'Feel Good',sub:'Syn Cole · Music by NCS',src:'feel good.mp3',preview:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f9/b6/71/f9b67160-575c-ac1a-bdaa-46c1c4f5620b/mzaf_6566705371545418464.plus.aac.p.m4a',link:'https://ncs.io/feelgood'}
+  ];
   var cur=0,mode='loading',wantPlay=false,blobUrl='',abortCtrl=null,au=new Audio(),playBtn=document.getElementById('musicPlay'),playIcon=document.getElementById('playIcon');
   var bar=document.getElementById('musicBar'),vol=document.getElementById('musicVol'),nowEl=document.getElementById('musicNow'),durEl=document.getElementById('musicDur'),volText=document.getElementById('volText'),tip=document.getElementById('playTip');
   var ICON_PLAY='M7 4.5v15l12-7.5z',ICON_PAUSE='M6 5h4v14H6zM14 5h4v14h-4z';
